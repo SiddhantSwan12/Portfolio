@@ -45,7 +45,7 @@ export async function OpenSource() {
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <span className="font-mono text-xs uppercase tracking-wider text-text-muted">
             {stats.ok
-              ? `${stats.totalContributions} contributions in the last year · ${stats.repos} public repos`
+              ? `${stats.totalContributions} contributions in the last year${stats.repos === null ? "" : ` · ${stats.repos} public repos`}`
               : "Contribution graph"}
           </span>
           <div className="flex flex-wrap items-center gap-1.5 font-mono text-[11px] text-text-muted">

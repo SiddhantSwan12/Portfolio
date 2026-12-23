@@ -1,5 +1,4 @@
-// Single source of truth for portfolio content. CONTENT.md is the original brief;
-// where they differ, this file wins.
+// Single source of truth for portfolio content.
 
 export const siteUrl = "https://siddhantswan.vercel.app";
 
@@ -184,7 +183,7 @@ export const projects: Project[] = [
     year: "2025",
     summary: "Multi-domain RAG assistant for finance, health and education.",
     description:
-      "Full-stack AI assistant spanning finance, health and education — React/Next.js front end with a Python (Langchain + FastAPI) backend. ~90% accuracy at sub-300ms latency, with reusable voice-to-text routing and a domain-switching UI.",
+      "Full-stack AI assistant spanning finance, health and education — React/Next.js front end with a Python (Langchain + FastAPI) backend. 90% classification accuracy with sub-300ms API response latency, plus reusable voice-to-text routing and a domain-switching UI.",
     tech: ["React", "Next.js", "Python", "Langchain", "FastAPI", "Supabase", "Gemini", "Tavily"],
     cover: "orbits",
     image: "/projects/athena-ai.png",
@@ -203,7 +202,7 @@ export const projects: Project[] = [
     image: "/projects/fairwork.png",
     href: "https://fair-work-escrow.onrender.com",
     repo: "https://github.com/SiddhantSwan12/AI_Boomi_fair_work",
-    note: "Hosted on Render's free tier: the first load can take around 30 seconds while the server wakes.",
+    note: "Hosted on Render's free tier: the first load can take a minute or so while the server wakes.",
   },
   {
     name: "Quant Analytics Dashboard",
@@ -217,7 +216,7 @@ export const projects: Project[] = [
     coverCopy: { left: "Tick feed", right: "Signals", center: "Z-score", footer: ["OHLCV", "Spread", "ADF"] },
     href: "https://siddhantswan.streamlit.app",
     repo: "https://github.com/SiddhantSwan12/quant_analytics_application",
-    note: "Hosted on Streamlit Community Cloud: it sleeps after inactivity and takes a moment to wake.",
+    note: "Hosted on Streamlit Community Cloud: if it is asleep, press the wake-up button on the page and give it a moment.",
   },
   {
     name: "CommunityAI",
@@ -270,16 +269,40 @@ export const education = {
   logo: "/logos/vit-pune.png",
 };
 
-export const certifications: { title: string; issuer: string; year?: string }[] = [
-  { title: "McKinsey Forward Program", issuer: "McKinsey & Company", year: "2026" },
-  { title: "Data Visualization", issuer: "LinkedIn Learning", year: "2026" },
-  { title: "Python for Data Professionals in Finance", issuer: "LinkedIn Learning", year: "2026" },
+/** `href` is the issuer's public page for the credential; leave it out when there is none. */
+export const certifications: { title: string; issuer: string; year?: string; href?: string }[] = [
+  {
+    title: "McKinsey Forward Program",
+    issuer: "McKinsey & Company",
+    year: "2026",
+    href: "https://www.credly.com/badges/ace176dd-7700-43ca-83c2-703040853557/public_url",
+  },
+  {
+    title: "Data Visualization",
+    issuer: "LinkedIn Learning",
+    year: "2026",
+    href: "https://www.linkedin.com/learning/certificates/56310ee60dd63567c34b0769b3559f961a80613ef01ba8c5f4989a025b4be089",
+  },
+  {
+    title: "Python for Data Professionals in Finance",
+    issuer: "LinkedIn Learning",
+    year: "2026",
+    href: "https://www.linkedin.com/learning/certificates/19b3cdd5e7dcedc587ebf98a94e36a9074eb37096229a686310880cba3b358d7",
+  },
   { title: "Cyber Threat Intelligence 101", issuer: "arcX", year: "2025" },
-  { title: "IBM DevOps & Software Engineering", issuer: "Coursera", year: "2025" },
-  { title: "Deep Learning Certification", issuer: "NVIDIA", year: "2024" },
+  {
+    title: "IBM DevOps & Software Engineering",
+    issuer: "Coursera",
+    year: "2025",
+    href: "https://www.coursera.org/account/accomplishments/professional-cert/XPSHB43GSZX8",
+  },
+  {
+    title: "Deep Learning Certification",
+    issuer: "NVIDIA",
+    year: "2024",
+    href: "https://learn.nvidia.com/certificates?id=sxITnY1kRN-ya1qv7BqH7Q",
+  },
   { title: "Advanced Quantum Computing — QxQ", issuer: "Qubit by Qubit · Google", year: "2024" },
   { title: "Technoxian World Robotics — Silver Medal", issuer: "Award · Line-following robot", year: "2023" },
 ];
 
-// Placeholder section (full-clone scope) — awaiting real data.
-export const posts: { title: string; date: string; tag: string; href?: string }[] = [];

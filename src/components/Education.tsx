@@ -2,6 +2,7 @@ import Image from "next/image";
 import { certifications, education } from "@/lib/content";
 import { Reveal } from "./Reveal";
 import { SectionHeading } from "./SectionHeading";
+import { ArrowUpRightIcon } from "./icons";
 
 export function Education() {
   return (
@@ -40,7 +41,20 @@ export function Education() {
             {certifications.map((c) => (
               <li key={c.title} className="flex items-center justify-between gap-4 py-3.5">
                 <div>
-                  <p className="text-base text-on-surface">{c.title}</p>
+                  {c.href ? (
+                    <a
+                      href={c.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${c.title}: view credential`}
+                      className="inline-flex items-center gap-1.5 text-base text-on-surface underline-offset-4 transition-colors hover:text-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-outline pointer-coarse:min-h-11"
+                    >
+                      {c.title}
+                      <ArrowUpRightIcon className="shrink-0" />
+                    </a>
+                  ) : (
+                    <p className="text-base text-on-surface">{c.title}</p>
+                  )}
                   <p className="font-mono text-[11px] uppercase tracking-wider text-text-muted">
                     {c.issuer}
                   </p>

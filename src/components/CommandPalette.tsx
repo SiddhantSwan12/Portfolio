@@ -45,6 +45,7 @@ function PaletteDialog({ onClose }: { onClose: () => void }) {
   const { playing } = useAudioPlayer();
   const dialogRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const listRef = useRef<HTMLUListElement>(null);
 
   // A keyboard user lands in the search box. On a touch screen, focusing it would raise the
   // on-screen keyboard over the menu, so focus parks on the dialog instead.
@@ -149,6 +150,16 @@ function PaletteDialog({ onClose }: { onClose: () => void }) {
   }, [query, commands]);
 
   useEffect(() => {
+    // Arrows move the highlight, keep it in view, and return focus to the search box so a row
+    // reached with Tab does not stay focused behind it.
+    const moveTo = (index: number) => {
+      if (filtered.length === 0) return;
+      const next = Math.max(0, Math.min(index, filtered.length - 1));
+      setActive(next);
+      if (listRef.current?.contains(document.activeElement)) inputRef.current?.focus();
+      listRef.current?.children[next]?.scrollIntoView({ block: "nearest" });
+    };
+
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         onClose();
@@ -156,12 +167,12 @@ function PaletteDialog({ onClose }: { onClose: () => void }) {
       }
       if (e.key === "ArrowDown") {
         e.preventDefault();
-        setActive((a) => Math.min(a + 1, filtered.length - 1));
+        moveTo(active + 1);
         return;
       }
       if (e.key === "ArrowUp") {
         e.preventDefault();
-        setActive((a) => Math.max(a - 1, 0));
+        moveTo(active - 1);
         return;
       }
       if (e.key === "Enter") {
@@ -227,14 +238,17 @@ function PaletteDialog({ onClose }: { onClose: () => void }) {
         </div>
 
         {/* Results */}
-        <ul className="max-h-[50vh] overflow-y-auto p-2 sm:max-h-72">
+        <ul ref={listRef} className="max-h-[50vh] overflow-y-auto p-2 sm:max-h-72">
           {filtered.length === 0 && (
             <li className="px-3 py-6 text-center font-mono text-xs text-text-muted">No matches</li>
           )}
           {filtered.map((c, i) => (
             <li key={c.label}>
               <button
-                onMouseEnter={() => setActive(i)}
+                // Move, not enter: scrolling the list under a still mouse must not steal the highlight.
+                onMouseMove={() => setActive(i)}
+                // Tab and the arrows share one highlight, so Enter always runs the row that shows it.
+                onFocus={() => setActive(i)}
                 onClick={() => c.run()}
                 className={`flex min-h-11 w-full items-center justify-between rounded-lg px-3 py-2 text-left transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-outline ${
                   i === active ? "bg-surface-container-high" : "hover:bg-surface-container-low"

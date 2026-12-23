@@ -25,11 +25,11 @@ He ships end to end: deployed, authenticated, latency-measured systems rather th
 
 ## Operating Context
 
-- Content lives in `src/lib/content.ts`, the single source of truth. `CONTENT.md` is the original build brief. `DESIGN.md` documents the visual system as shipped (regenerated 2026-11-07 by `/impeccable document`); its machine-readable sidecar is `.impeccable/design.json`.
+- Content lives in `src/lib/content.ts`, the single source of truth. `DESIGN.md` documents the visual system as shipped (regenerated 2026-11-07 by `/impeccable document`); its machine-readable sidecar is `.impeccable/design.json`.
 - Deployed on Vercel from the `main` branch of github.com/SiddhantSwan12/Portfolio. Dev server: `npm run dev` on port 3000; production check: `npm run build` then `npm run start`.
 - The GitHub Activity section fetches public GitHub data server-side with hourly revalidation and degrades to an empty grid when the unauthenticated API rate-limits.
 - The contact form posts to Web3Forms with a public access key; the resume is served from `public/resume.pdf`.
-- Two live demos sleep on free tiers (Render for FairWork, Streamlit Community Cloud for the quant dashboard) and take 20–60 seconds to wake; their cards say so.
+- Two live demos sleep on free tiers (Render for FairWork, Streamlit Community Cloud for the quant dashboard). FairWork wakes on the first visit, which can take a minute or so; the Streamlit app waits for the visitor to press its wake-up button. Their cards say so.
 
 ## Capabilities and Constraints
 
@@ -38,7 +38,7 @@ He ships end to end: deployed, authenticated, latency-measured systems rather th
 - Facts on the site must match `public/resume.pdf` for titles, dates and figures.
 - Project status vocabulary: **Live** = deployed and reachable; **Shipped** = released but not hosted (an installer, a local lab); **Archived** = no public build.
 - Open: the resume links a different LinkedIn slug than the site, and the X handle on the site was taken from the GitHub profile README; both need the owner's confirmation.
-- Open: whether a Writing section returns (the component is kept, no posts exist), and whether Rust/Tauri and security tooling join the Skills section.
+- Open: whether Rust/Tauri and security tooling join the Skills section.
 
 ## Brand Commitments
 

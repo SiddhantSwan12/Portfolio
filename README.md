@@ -1,36 +1,52 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Siddhant Swan's portfolio
 
-## Getting Started
+The source for **[siddhantswan.vercel.app](https://siddhantswan.vercel.app)**: a single-page site with my projects, experience and résumé.
 
-First, run the development server:
+## Stack
+
+- [Next.js 16](https://nextjs.org) (App Router, Turbopack), React 19 and TypeScript
+- Tailwind CSS v4, with design tokens in `src/app/globals.css`
+- Framer Motion for animation, Simple Icons for brand marks
+- Hosted on Vercel, deployed from `main`
+
+## How it works
+
+- **Content is data.** Projects, roles, skills and credentials live in [`src/lib/content.ts`](src/lib/content.ts). The page, site search, metadata and social image all read from it.
+- **Static, with fresh GitHub data.** The page is prerendered. The contribution calendar is fetched on the server and refreshed hourly, and the section says so when the data is unavailable.
+- **Keyboard friendly.** `Ctrl K` or `⌘K` opens a menu that searches sections, projects and actions.
+- **Themes and motion.** The light or dark theme is set before first paint, and animations respect the reduced-motion setting.
+- **Contact form.** Messages go through [Web3Forms](https://web3forms.com), so there is no backend to run. Its access key is public by design. Drafts stay in the browser tab until sent.
+
+## Run it locally
+
+Requires Node.js 20.9 or newer.
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open http://localhost:3000. No environment variables are needed.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Development server |
+| `npm run build` | Production build, including the type check |
+| `npm run start` | Serve the production build |
+| `npm run lint` | ESLint |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Project layout
 
-## Learn More
+```
+src/
+  app/          page, layout, global styles, sitemap, robots and social image
+  components/   page sections and interactive UI
+  lib/          content, GitHub data and the theme-toggle sound
+public/         résumé, screenshots, logos and other assets
+```
 
-To learn more about Next.js, take a look at the following resources:
+The visual system is documented in [DESIGN.md](DESIGN.md).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Contact
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+[LinkedIn](https://www.linkedin.com/in/siddhantswan/) · [Email](mailto:swansiddhant9@gmail.com)

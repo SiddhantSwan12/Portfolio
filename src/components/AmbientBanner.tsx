@@ -48,7 +48,6 @@ export function AmbientBanner({
   return (
     <div
       className={`relative overflow-hidden rounded-xl border border-border-subtle bg-surface-container-lowest ${className}`}
-      aria-hidden
     >
       {/* Day layer (always rendered, always visible as base) */}
       <Image

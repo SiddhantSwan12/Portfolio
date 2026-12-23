@@ -8,17 +8,17 @@ const REVALIDATE = 60 * 60; // 1 hour
 export type ContribDay = { date: string; count: number; level: 0 | 1 | 2 | 3 | 4 };
 
 export type GitHubStats = {
-  repos: number;
+  repos: number | null; // null when the profile request failed
   followers: number;
   stars: number;
   mergedPRs: number;
   weeks: ContribDay[][]; // columns of up-to-7 days
   totalContributions: number;
-  ok: boolean;
+  ok: boolean; // the contribution calendar loaded
 };
 
 const EMPTY: GitHubStats = {
-  repos: 0,
+  repos: null,
   followers: 0,
   stars: 0,
   mergedPRs: 0,
@@ -62,14 +62,16 @@ export async function getGitHubStats(): Promise<GitHubStats> {
     ),
   ]);
 
-  if (!user) return EMPTY;
+  // The section is the calendar: without it there is nothing true to show, and without the
+  // profile only the repo count is missing.
+  if (!contrib?.contributions?.length) return EMPTY;
 
   const stars = (repos ?? []).reduce((sum, r) => sum + (r.stargazers_count || 0), 0);
-  const days = contrib?.contributions ?? [];
+  const days = contrib.contributions;
 
   return {
-    repos: user.public_repos ?? 0,
-    followers: user.followers ?? 0,
+    repos: user?.public_repos ?? null,
+    followers: user?.followers ?? 0,
     stars,
     mergedPRs: merged?.total_count ?? 0,
     weeks: toWeeks(days),

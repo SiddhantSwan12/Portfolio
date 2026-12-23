@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# private working notes (kept locally, never published)
+/CONTENT.md
+/.impeccable/critique/
