@@ -17,7 +17,7 @@ export function Hoarding() {
           />
         </div>
         <div className="hoarding-legs" aria-hidden />
-        <figcaption className="bleed relative font-medium leading-snug">
+        <figcaption className="bleed relative font-normal leading-snug">
           The live demo with Yahoo Finance prices. Its free server sleeps, so the first visit can take a minute. Agent research needs your own
           model key and runs locally.
         </figcaption>

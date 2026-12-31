@@ -23,7 +23,7 @@ export function Boards() {
               <div className="grid items-end gap-x-14 gap-y-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)]">
                 <p className="max-w-[46rem] lead">{p.description}</p>
                 <div>
-                  <p className="font-medium leading-snug">
+                  <p className="font-normal leading-snug">
                     {p.year}. {p.stack}.{p.note ? <span className="block">{p.note}</span> : null}
                   </p>
                   <p className="mt-4 flex flex-wrap gap-2.5">

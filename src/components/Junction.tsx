@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState, type FocusEvent, type ReactNo
 import { capture, profile } from "@/lib/content";
 import { JunctionScene, type Frame } from "@/lib/junction/scene";
 import { loadCapture } from "@/lib/junction/tracks";
-import { Painted } from "./Painted";
+import { columns, Painted } from "./Painted";
 import { Signal } from "./Signal";
 
 type Phase = "street" | "under" | "rising" | "counting" | "drone";
@@ -192,7 +192,7 @@ export function Junction({ children }: { children: ReactNode }) {
                   <button type="button" onClick={togglePause} className="link relative mr-3 text-paint after:absolute after:-inset-3 motion-reduce:hidden">
                     {paused ? "Play" : "Pause"}
                   </button>
-                  <span ref={clockRef}>0:00</span> of {clock(capture.seconds)}, <span ref={countRef}>0</span> on the road
+                  <span ref={clockRef} className="inline-block min-w-[3.2ch] text-right">0:00</span> of {clock(capture.seconds)}, <span ref={countRef} className="inline-block min-w-[2.1ch] text-right">0</span> on the road
                 </p>
               )}
             </div>
@@ -213,7 +213,7 @@ export function Junction({ children }: { children: ReactNode }) {
         <div className="caption caption-drone" onFocus={reveal("drone")}>
           <div className="bleed pb-6 lg:pb-9">
             <div className="mb-6 grid items-end gap-x-12 gap-y-5 lg:grid-cols-[minmax(0,46rem)_1fr]">
-              <p className="font-medium leading-snug lg:text-xl lg:leading-snug">
+              <p className="font-normal leading-snug lg:text-xl lg:leading-snug">
                 The whole recording at once: {capture.length} of a busy junction, with {capture.motorcycles} motorcycles, {capture.cars} cars and{" "}
                 {capture.people} people on foot. Each keeps one identity through occlusion, crossings and long stops. Built for the FlytBase
                 Visual Hackathon.
@@ -227,7 +227,11 @@ export function Junction({ children }: { children: ReactNode }) {
                 </a>
               </div>
             </div>
-            <h2 aria-label="Traffic Intelligence" className="grid gap-x-[2.6vw] gap-y-2 md:grid-cols-[8136fr_13722fr]">
+            <h2
+              aria-label="Traffic Intelligence"
+              className="grid gap-x-[2.6vw] gap-y-2 md:grid-cols-(--cols)"
+              style={{ "--cols": columns("TRAFFIC", "INTELLIGENCE").join(" ") } as React.CSSProperties}
+            >
               <Painted word="TRAFFIC" className="h-[11svh] md:h-[24svh]" />
               <Painted word="INTELLIGENCE" className="h-[11svh] md:h-[24svh]" />
             </h2>

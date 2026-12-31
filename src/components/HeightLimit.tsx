@@ -137,14 +137,14 @@ export function HeightLimit() {
             <span className="font-bold">Stop price</span>
             <input type="range" min={STOP_MIN} max={STOP_MAX} value={stop} onChange={(e) => set(Number(e.target.value))} aria-valuetext={`₹${stop}`} />
           </label>
-          <dl className="grid grid-cols-3 gap-x-6 leading-tight">
+          <dl className="grid grid-cols-[1fr_1fr_auto] gap-x-4 leading-tight sm:grid-cols-3 sm:gap-x-6">
             <Figure label="At risk, limit 1%" value={pct((shares * perShare) / ACCOUNT)} />
             <Figure label="Position, limit 20%" value={pct(share)} bad={!pass} />
             <Figure label="Cost" value={inr(cost)} />
           </dl>
           <p className="text-lg font-bold leading-snug" aria-live="polite">
             {pass ? "The order can go through." : "Order refused before it is sent."}
-            <span className="block note font-medium">Prices here are simulated.</span>
+            <span className="block note font-normal">Prices here are simulated.</span>
           </p>
         </div>
       </div>
@@ -155,7 +155,7 @@ export function HeightLimit() {
 function Figure({ label, value, bad = false }: { label: string; value: string; bad?: boolean }) {
   return (
     <div className="flex flex-col-reverse justify-end">
-      <dt className="note font-medium">{label}</dt>
+      <dt className="note font-normal">{label}</dt>
       <dd className={`text-[clamp(1.35rem,2.6vw,2.4rem)] font-bold tracking-[-0.015em] tabular-nums ${bad ? "text-stop" : ""}`}>{value}</dd>
     </div>
   );

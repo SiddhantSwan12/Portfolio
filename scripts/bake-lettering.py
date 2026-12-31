@@ -1,11 +1,11 @@
 """Bakes road lettering to src/lib/lettering.ts.
 
-Overpass descends from Highway Gothic, so its heaviest cut is the closest thing to what a road crew
-paints. Each word becomes one outline in a tight box. The page then stretches the box, the way
-letters on tarmac are stretched so a driver can read them at an angle.
+Letters on tarmac are painted tall and heavy so a driver can read them at an angle, which is how
+Anton is drawn. Each word becomes one outline in a tight box. The page then stretches the box a
+little taller, as a road crew does.
 
-    pip install fonttools
-    python scripts/bake-lettering.py path/to/Overpass[wght].ttf
+    pip install fonttools brotli
+    python scripts/bake-lettering.py path/to/Anton-Regular.ttf
 """
 import json
 import re
@@ -17,17 +17,17 @@ from fontTools.pens.boundsPen import BoundsPen
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
-from fontTools.varLib.instancer import instantiateVariableFont
 
 WORDS = [
     "SIDDHANT", "SWAN", "SIDD", "HANT",
     "TRAFFIC", "INTELLIGENCE", "SECURE", "WALLET", "QUORUM", "OPEN", "DICTATE",
     "EXPERIENCE", "SKILLS", "HORN", "OK", "PLEASE", "GO",
 ]
-TIGHTEN = 14  # units taken out between letters
+TIGHTEN = 0.02  # of an em, taken out between letters
 
-font = instantiateVariableFont(TTFont(sys.argv[1]), {"wght": 900})
+font = TTFont(sys.argv[1])
 glyphs, cmap = font.getGlyphSet(), font.getBestCmap()
+tighten = TIGHTEN * font["head"].unitsPerEm
 
 out = {}
 for word in WORDS:
@@ -36,7 +36,7 @@ for word in WORDS:
     for ch in word:
         name = cmap[ord(ch)]
         placed.append((name, x))
-        x += glyphs[name].width - TIGHTEN
+        x += glyphs[name].width - tighten
     bounds = BoundsPen(glyphs)
     for name, dx in placed:
         glyphs[name].draw(TransformPen(bounds, Transform(1, 0, 0, 1, dx, 0)))
@@ -48,7 +48,7 @@ for word in WORDS:
 
 body = "\n".join(f"  {json.dumps(k)}: {json.dumps(v)}," for k, v in out.items())
 Path(__file__).parent.parent.joinpath("src/lib/lettering.ts").write_text(
-    "// Written by scripts/bake-lettering.py from Overpass Black (SIL Open Font License).\n\n"
+    "// Written by scripts/bake-lettering.py from Anton (SIL Open Font License).\n\n"
     f"export const lettering = {{\n{body}\n}} as const;\n\nexport type Word = keyof typeof lettering;\n"
 )
 print({k: (v["w"], v["h"], len(v["d"])) for k, v in out.items()})

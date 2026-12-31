@@ -169,7 +169,7 @@ export function TollGate() {
               Send both again
             </button>
           </div>
-          <p className="toll-source note font-medium leading-snug">
+          <p className="toll-source note font-normal leading-snug">
             <code className="font-mono font-bold">SELECT … FOR UPDATE</code> is the gate. Timings are illustrative; the outcomes match{" "}
             <a
               href="https://github.com/SiddhantSwan12/AppSec/blob/main/docs/FINDINGS.md"
@@ -199,7 +199,7 @@ function Lorry({ at, lane, tone, ink, note }: { at: number; lane: 0 | 1; tone: s
           fill="var(--color-amber)"
         />
         <rect x="0" y="108" width="318" height="5" fill="var(--color-info)" />
-        <text x="159" y="91" textAnchor="middle" fontSize="86" fontFamily="var(--font-road)" fill="var(--ink)">
+        <text x="159" y="96" textAnchor="middle" fontSize="70" fontFamily="var(--font-road)" fill="var(--ink)">
           ₹700
         </text>
         <path d="M326 20h62c14 0 24 8 30 22l16 38v33H326z" fill="var(--color-info)" />

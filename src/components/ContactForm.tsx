@@ -121,7 +121,7 @@ export function ContactForm() {
     "aria-invalid": touched[field] && errors[field] ? true : undefined,
     "aria-describedby": touched[field] && errors[field] ? `${id}-${field}-error` : undefined,
     className:
-      "w-full rounded-lg border-3 border-tar bg-white px-3.5 pb-2 pt-2.5 font-medium text-tar aria-invalid:border-stop disabled:opacity-60",
+      "w-full rounded-lg border-3 border-tar bg-white px-3.5 py-2.5 font-normal text-tar aria-invalid:border-stop disabled:opacity-60",
   });
   const error = (field: Field) =>
     touched[field] && errors[field] ? (

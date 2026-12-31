@@ -5,7 +5,7 @@ import { profile, socials } from "@/lib/content";
 import { honk } from "@/lib/horn";
 import { useScene } from "@/lib/scroll";
 import { ContactForm } from "./ContactForm";
-import { Painted } from "./Painted";
+import { columns, Painted } from "./Painted";
 import { Zebra } from "./Poster";
 
 /** The page ends stuck behind a lorry, which is how most journeys here do. */
@@ -19,7 +19,7 @@ export function TruckBack() {
       <Zebra />
       <div className="truck-body">
         <Garland />
-        <div className="truck-slogan">
+        <div className="truck-slogan" style={{ "--cols": columns("HORN", "PLEASE").join(" auto ") } as React.CSSProperties}>
           <Painted word="HORN" className="truck-word" />
           <button
             type="button"

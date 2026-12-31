@@ -46,7 +46,7 @@ src/
   app/          page, layout, global styles, sitemap, robots, icons and social image
   components/   the opening, one component per scene, the menu and the contact form
   lib/          content, GitHub data, the junction scene and project logic
-scripts/        turns tracker output into the opening's data file, and the typeface into road lettering and a font
+scripts/        turns tracker output into the opening's data file, and the typeface into road lettering
 public/         résumé, capture data and images
 ```
 

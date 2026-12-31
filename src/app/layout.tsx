@@ -1,15 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Overpass, Overpass_Mono } from "next/font/google";
-import localFont from "next/font/local";
+import { Anton, DM_Mono, DM_Sans } from "next/font/google";
 import Script from "next/script";
 import { education, profile, siteUrl, socials } from "@/lib/content";
 import "./globals.css";
 
-// Overpass descends from Highway Gothic, the lettering of road signs.
-const overpass = Overpass({ variable: "--font-overpass", subsets: ["latin", "latin-ext"] });
-const overpassMono = Overpass_Mono({ variable: "--font-overpass-mono", subsets: ["latin"] });
-// Overpass Black stood up tall, the way letters are painted on tarmac. Written by scripts/bake-font.py.
-const tarmac = localFont({ src: "./fonts/tarmac.woff2", variable: "--font-tarmac", weight: "900" });
+// Anton is drawn tall and heavy, the way letters are painted on tarmac. It has one weight.
+const anton = Anton({ variable: "--font-anton", weight: "400", subsets: ["latin", "latin-ext"] });
+const dmSans = DM_Sans({ variable: "--font-dm-sans", subsets: ["latin", "latin-ext"] });
+const dmMono = DM_Mono({ variable: "--font-dm-mono", weight: "500", subsets: ["latin"] });
 
 const TITLE = `${profile.name}, software engineer`;
 const DESCRIPTION =
@@ -57,7 +55,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${overpass.variable} ${overpassMono.variable} ${tarmac.variable} antialiased`}
+      className={`${anton.variable} ${dmSans.variable} ${dmMono.variable} antialiased`}
     >
       <body>
         {children}

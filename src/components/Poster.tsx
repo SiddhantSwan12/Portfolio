@@ -3,7 +3,7 @@
 import { useRef, type ReactNode } from "react";
 import type { Word } from "@/lib/lettering";
 import { useScene } from "@/lib/scroll";
-import { Painted } from "./Painted";
+import { columns, Painted } from "./Painted";
 import { Sign } from "./Sign";
 
 /** Bars that rise ahead of a scene and close into its colour, like walking onto a zebra crossing. */
@@ -42,7 +42,7 @@ export function Poster({
   return (
     <article ref={ref} id={id} className={`scene poster ${tone}`}>
       <Zebra />
-      <h2 aria-label={title} className="poster-words bleed" data-count={words.length}>
+      <h2 aria-label={title} className="poster-words bleed" data-count={words.length} style={{ "--cols": columns(...words).join(" ") } as React.CSSProperties}>
         {words.map((w, i) => (
           <span key={w} className="poster-word" style={{ "--i": i } as React.CSSProperties}>
             <Painted word={w} className="h-full" />
@@ -67,7 +67,7 @@ export function Poster({
                 </a>
               ))}
             </p>
-            <p className="font-medium leading-normal">{stack}</p>
+            <p className="font-normal leading-normal">{stack}</p>
           </div>
         </div>
       </div>

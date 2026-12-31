@@ -37,7 +37,7 @@ function Plate({ title, issuer, year, href, award }: (typeof certifications)[num
           ) : (
             <span className="reg-title">{title}</span>
           )}
-          <span className="block font-medium leading-snug">{issuer}</span>
+          <span className="block font-normal leading-snug">{issuer}</span>
         </span>
       </div>
     </Scene>

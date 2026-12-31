@@ -29,7 +29,7 @@ export function Education() {
             {route.map((s, i) => (
               <li key={s.year} style={{ "--i": i } as React.CSSProperties}>
                 <span className="route-year">{s.year}</span>
-                <h3 className="mt-1 text-xl font-bold leading-tight">{s.title}</h3>
+                <h3 className="mt-2.5 text-xl font-bold leading-tight">{s.title}</h3>
                 <p className="mt-1 leading-snug">{s.text}</p>
               </li>
             ))}

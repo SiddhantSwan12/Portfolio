@@ -43,7 +43,7 @@ export function TrackerBoard() {
               <h3 id="bench-title" className="shout lg:text-[min(7.4vw,12svh)]">
                 Take a part out
               </h3>
-              <p className="mt-3 max-w-[44rem] font-medium leading-snug lg:text-xl lg:leading-snug">
+              <p className="mt-3 max-w-[44rem] font-normal leading-snug lg:text-xl lg:leading-snug">
                 The footage has no hand-labelled truth, so I scored the tracker on synthetic drone scenes, each built to break one thing.
               </p>
             </div>

@@ -9,3 +9,6 @@ export function Painted({ word, className = "" }: { word: Word; className?: stri
     </svg>
   );
 }
+
+/** Grid columns that give each word a share of the line that suits its length. */
+export const columns = (...words: Word[]) => words.map((w) => `${lettering[w].w}fr`);

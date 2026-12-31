@@ -21,15 +21,18 @@ A scene fills the screen with one colour (`tone-*` sets `--bg` and `--fg`). Red 
 
 ## Type
 
-**Overpass** descends from Highway Gothic, the lettering on road signs. **Tarmac** is Overpass Black stood up 1.45 times as tall, the way letters are painted on a road; `scripts/bake-font.py` cuts it. **Overpass Mono** is only for code.
+**Anton** is tall, heavy and narrow, the way letters are painted on a road. It has one weight, 400, so never ask for a bolder one. **DM Sans** is for everything you read. **DM Mono** is only for code. All three come from Google Fonts through `next/font`.
 
-There are three voices and three weights. Paint (900) is for what a crew would paint, sign lettering (700) keeps the open spacing of a real sign, and text (500) is for reading. Weight marks the few things that matter, so don't set a paragraph in bold.
+There are four voices. Paint (Anton) is for what a crew would paint, sign lettering (DM Sans 700) is for headings inside a scene, labels (DM Sans 600, small spaced capitals) name a figure or a lane, and text (DM Sans 400) is for reading. Weight marks the few things that matter, so don't set a paragraph in bold.
+
+DM Sans has no fixed-width figures. A number that changes while something sits beside it needs a box of its own width, like the clock in the opening.
 
 | Style | Use |
 | --- | --- |
-| `<Painted>` | Lettering stretched to fill its box, as on tarmac. Outlines are baked by `scripts/bake-lettering.py` |
+| `<Painted>` | Lettering stretched to fill its box, as on tarmac. Outlines are baked from Anton by `scripts/bake-lettering.py`. Give two words side by side columns from `columns()`, so neither is stretched more than the other |
 | `shout`, `--font-road` | Paint. Scene headings in capitals, and anything painted on a road, lorry or stone. Skills keep their own capitals |
 | `subtitle` | Sign. Headings inside a scene, and the opening caption |
+| `label` | Label. Units, lanes and the header’s links, 0.8125rem. Two or three words, never a sentence |
 | `lead` | Text. Project descriptions |
 | Body | Text, 1.0625rem |
 | `note` | Text, 0.9375rem. Sources and conditions |

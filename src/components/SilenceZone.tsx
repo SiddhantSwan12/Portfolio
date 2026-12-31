@@ -109,12 +109,12 @@ export function SilenceZone() {
                 setText(e.target.value);
                 setClock(1);
               }}
-              className="w-full resize-none rounded-lg border-3 border-paint bg-transparent px-3.5 pb-1.5 pt-2.5 font-medium leading-snug"
+              className="w-full resize-none rounded-lg border-3 border-paint bg-transparent px-3.5 py-2 font-normal leading-snug"
             />
           </label>
-          <div aria-live="polite" className="font-medium leading-snug">
+          <div aria-live="polite" className="font-normal leading-snug">
             <span className="font-bold">Lands in your app as</span>
-            <p className="mt-2 rounded-lg bg-paint px-4 pb-2 pt-3 text-lg font-bold leading-snug text-tar">{result || "Nothing left to type."}</p>
+            <p className="mt-2 rounded-lg bg-paint px-4 py-2.5 text-lg font-bold leading-snug text-tar">{result || "Nothing left to type."}</p>
           </div>
         </div>
       </div>

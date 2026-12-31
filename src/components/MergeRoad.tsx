@@ -64,7 +64,7 @@ export function MergeRoad() {
       <path d="M470 230H812" stroke="#f5f3eb" strokeWidth="6" strokeDasharray="22 18" />
       <path d="M0 330H1600" stroke="#f5f3eb" strokeWidth="6" strokeDasharray="70 50" />
       <g fill="#f5f3eb">
-        <text x="800" y="410" textAnchor="middle" fontSize="92" fontFamily="var(--font-road)" letterSpacing="6">
+        <text x="800" y="402" textAnchor="middle" fontSize="76" fontFamily="var(--font-road)" letterSpacing="8">
           MAIN
         </text>
         <path d="M948 369h96v-17l42 25-42 25v-17h-96z" />
@@ -95,7 +95,7 @@ function Car({ paint, name }: { paint: string; name?: string }) {
       <path d="M74 -27h7v12h-7zM74 15h7v12h-7z" fill="#fff3c4" />
       <path d="M-82 -26h6v13h-6zM-82 13h6v13h-6z" fill="#d91f17" />
       {name ? (
-        <text x="-15" y="14" textAnchor="middle" fontSize="36" fontFamily="var(--font-road)" fill="#131418">
+        <text x="-15" y="13" textAnchor="middle" fontSize="31" fontFamily="var(--font-road)" fill="#131418">
           {name}
         </text>
       ) : null}

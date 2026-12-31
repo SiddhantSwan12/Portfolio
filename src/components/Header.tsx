@@ -69,7 +69,7 @@ export function Header() {
               <i key={l} className="lamp" data-lamp={l} data-on={l === light} />
             ))}
           </span>
-          <span className={`pt-0.5 ${here ? "" : "sr-only"}`}>{profile.name}</span>
+          <span className={here ? "" : "sr-only"}>{profile.name}</span>
         </a>
         <div className="housing">
           <nav aria-label="Sections" className="hidden xl:flex">

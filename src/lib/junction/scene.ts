@@ -56,9 +56,10 @@ const WIDE: Layout = (() => {
   const right = ALONG;
   const up = ACROSS;
   const u = -43;
-  const scale = 64 / lettering.SIDDHANT.w;
+  const long = 56;
+  const scale = long / lettering.SIDDHANT.w;
   const rows: Row[] = [
-    { word: "SIDDHANT", u, v: 1.5, w: 64, h: 12.6 },
+    { word: "SIDDHANT", u, v: 1.5, w: long, h: 12.6 },
     { word: "SWAN", u: u + 4.5, v: -14.1, w: lettering.SWAN.w * scale, h: 12.6 },
   ];
   return {
