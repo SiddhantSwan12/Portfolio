@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState, type KeyboardEvent, type Ref } from "react";
-import { exhibits, moreProjects, profile, socials } from "@/lib/content";
+import { exhibits, moreProjects, profile, sections, socials } from "@/lib/content";
 
 type Item = { group: string; label: string; href?: string; run?: () => void; keep?: boolean };
 
@@ -19,14 +19,11 @@ export function Menu({ ref }: { ref: Ref<HTMLDialogElement> }) {
 
   const items = useMemo<Item[]>(
     () => [
+      ...sections.map((s) => ({ group: "Sections", label: s.label, href: `#${s.id}` })),
       ...exhibits.map((p) => ({ group: "Work", label: p.name, href: `#${p.id}` })),
       ...moreProjects.map((p) => ({ group: "Work", label: p.name, href: `#${p.id}` })),
-      { group: "About", label: "Experience", href: "#experience" },
-      { group: "About", label: "Skills", href: "#skills" },
-      { group: "About", label: "GitHub activity", href: "#activity" },
-      { group: "About", label: "Education and certificates", href: "#education" },
-      { group: "About", label: "Résumé", href: profile.resumeUrl },
-      { group: "Contact", label: "Send a message", href: "#contact" },
+      { group: "Work", label: "GitHub activity", href: "#activity" },
+      { group: "Work", label: "Résumé", href: profile.resumeUrl },
       {
         group: "Contact",
         label: copied ? "Email copied" : "Copy email address",

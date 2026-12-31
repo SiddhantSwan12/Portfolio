@@ -1,17 +1,21 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type FocusEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type FocusEvent, type ReactNode } from "react";
 import { capture, profile } from "@/lib/content";
 import { JunctionScene, type Frame } from "@/lib/junction/scene";
 import { loadCapture } from "@/lib/junction/tracks";
 import { Painted } from "./Painted";
 import { Signal } from "./Signal";
 
-type Phase = "street" | "rising" | "counting" | "drone";
+type Phase = "street" | "under" | "rising" | "counting" | "drone";
 const phaseAt = (p: number): Phase => (p < 0.1 ? "street" : p < 0.45 ? "rising" : p < 0.78 ? "counting" : "drone");
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 
-export function Junction() {
+/** The climb is this many screens of scroll, at the end of the stage. */
+const CLIMB = 3.3;
+
+/** The opening. `children` is the sign the road passes under before the camera climbs. */
+export function Junction({ children }: { children: ReactNode }) {
   const stageRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const tagRef = useRef<HTMLDivElement>(null);
@@ -58,11 +62,14 @@ export function Junction() {
         sceneRef.current = scene;
 
         const onScroll = () => {
-          const room = stage.offsetHeight - window.innerHeight;
-          const p = Math.min(1, Math.max(0, -stage.getBoundingClientRect().top / room));
+          const view = window.innerHeight;
+          const scrolled = -stage.getBoundingClientRect().top;
+          const climb = view * CLIMB;
+          const p = Math.min(1, Math.max(0, (scrolled - (stage.offsetHeight - view - climb)) / climb));
+          const under = scrolled > view * 0.3;
           scene.setProgress(p);
-          setPhase(phaseAt(p));
-          if (p > 0.1) scene.release();
+          setPhase(under && p < 0.1 ? "under" : phaseAt(p));
+          if (under) scene.release();
         };
         const visible = new IntersectionObserver(([entry]) => (entry.isIntersecting ? scene.start() : scene.stop()));
         const sized = new ResizeObserver(() => {
@@ -119,14 +126,14 @@ export function Junction() {
   const reveal = (to: Phase) => (event: FocusEvent) => {
     const stage = stageRef.current;
     if (!stage || phase === to || !(event.target as HTMLElement).matches(":focus-visible")) return;
-    const room = stage.offsetHeight - window.innerHeight;
-    window.scrollTo({ top: stage.offsetTop + (to === "drone" ? room * 0.95 : 0) });
+    const end = stage.offsetHeight - window.innerHeight;
+    window.scrollTo({ top: stage.offsetTop + (to === "drone" ? end - window.innerHeight * CLIMB * 0.05 : 0) });
   };
 
   return (
-    <section ref={stageRef} id="top" data-phase={phase} aria-label="Introduction" className="stage relative h-[430svh] bg-night text-paint">
+    <section ref={stageRef} id="top" data-phase={phase} aria-label="Introduction" className="stage relative bg-night text-paint">
       <Signal ready={state !== "loading"} onGreen={onGreen} />
-      <div id="traffic-intelligence" className="absolute top-[318svh]" aria-hidden />
+      <div id="traffic-intelligence" className="absolute bottom-[112svh]" aria-hidden />
       <div className="sticky top-0 h-svh overflow-hidden">
         {state === "failed" ? (
           <picture>
@@ -227,6 +234,9 @@ export function Junction() {
           </div>
         </div>
       </div>
+
+      {children}
+      <div className="h-[370svh]" aria-hidden />
     </section>
   );
 }

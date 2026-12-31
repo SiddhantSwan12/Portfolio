@@ -1,25 +1,28 @@
-import { Activity } from "@/components/Activity";
+import { About } from "@/components/About";
 import { Boards } from "@/components/Boards";
+import { Certificates } from "@/components/Certificates";
+import { Contributions } from "@/components/Contributions";
+import { Education } from "@/components/Education";
 import { Header } from "@/components/Header";
 import { HeightLimit } from "@/components/HeightLimit";
 import { Hoarding } from "@/components/Hoarding";
 import { Junction } from "@/components/Junction";
 import { Lanes } from "@/components/Lanes";
 import { Milestones } from "@/components/Milestones";
-import { Poster, Zebra } from "@/components/Poster";
-import { Scene } from "@/components/Scene";
+import { Poster } from "@/components/Poster";
 import { SilenceZone } from "@/components/SilenceZone";
 import { TollGate } from "@/components/TollGate";
 import { TrackerBoard } from "@/components/TrackerBoard";
 import { TruckBack } from "@/components/TruckBack";
-import { certifications, education } from "@/lib/content";
 
 export default function Home() {
   return (
     <>
       <Header />
       <main>
-        <Junction />
+        <Junction>
+          <About />
+        </Junction>
         <TrackerBoard />
 
         <Poster
@@ -90,44 +93,9 @@ export default function Home() {
         <Milestones />
         <Lanes />
 
-        <Scene className="scene tone-limit">
-          <Zebra />
-          <div className="bleed flex flex-col gap-20 pb-28 pt-28 lg:gap-28 lg:pb-40 lg:pt-36">
-            <div id="education" className="grid gap-x-16 gap-y-12 lg:grid-cols-2">
-              <div>
-                <h2 className="shout">Education</h2>
-                <p className="mt-8 lead">
-                  {education.degree}
-                  <span className="block font-medium">{education.school}</span>
-                </p>
-                <p className="mt-3 text-lg font-medium">
-                  {education.period}. GPA {education.gpa}.
-                </p>
-              </div>
-              <div>
-                <h3 className="subtitle">Certificates and awards</h3>
-                <ul className="mt-5 border-t-3 border-tar">
-                  {certifications.map((c) => (
-                    <li key={c.title} className="flex justify-between gap-6 border-b-3 border-tar pb-2.5 pt-3.5 leading-snug">
-                      <span>
-                        {c.href ? (
-                          <a href={c.href} target="_blank" rel="noopener noreferrer" className="link relative text-lg font-bold after:absolute after:-inset-2">
-                            {c.title}
-                          </a>
-                        ) : (
-                          <span className="text-lg font-bold">{c.title}</span>
-                        )}
-                        <span className="block font-medium">{c.issuer}</span>
-                      </span>
-                      <span className="text-lg font-bold tabular-nums">{c.year}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-            <Activity />
-          </div>
-        </Scene>
+        <Contributions />
+        <Education />
+        <Certificates />
 
         <TruckBack />
       </main>

@@ -27,14 +27,14 @@ He ships end to end: deployed, authenticated, latency-measured systems rather th
 
 - Content lives in `src/lib/content.ts`, the single source of truth. `DESIGN.md` documents the visual system, in which the whole page is a road.
 - Deployed on Vercel from the `main` branch of github.com/SiddhantSwan12/Portfolio. Dev server: `npm run dev` on port 3000; production check: `npm run build` then `npm run start`.
-- The GitHub Activity section fetches public GitHub data server-side with hourly revalidation and is left out when that data is unavailable.
+- The GitHub activity calendar, inside Contributions, fetches public GitHub data server-side with hourly revalidation and is left out when that data is unavailable.
 - The contact form posts to Web3Forms with a public access key; the resume is served from `public/resume.pdf`.
 - Two live demos sleep on free tiers (Render for FairWork, Streamlit Community Cloud for the quant dashboard). FairWork wakes on the first visit, which can take a minute or so; the Streamlit app waits for the visitor to press its wake-up button. Their cards say so.
 
 ## Capabilities and Constraints
 
 - Stack: Next.js 16 (App Router, Turbopack), React 19, Tailwind CSS v4, TypeScript, and WebGL 2 for the hero.
-- Sections in order: hero and Traffic Intelligence, SecureWallet, Quorum, OpenDictate, earlier work (four projects), experience (four roles), skills, education and certificates, GitHub activity, contact. One committed look, with no light or dark switch.
+- Sections in order: hero, about, projects (Traffic Intelligence, SecureWallet, Quorum, OpenDictate and four earlier ones), experience (four roles), skills, contributions (merged pull requests and GitHub activity), education, certificates, contact. The header links to them on wide screens and the menu does everywhere. One committed look, with no light or dark switch.
 - Facts on the site must match `public/resume.pdf` for titles, dates and figures.
 - Open: the resume links a different LinkedIn slug than the site, and the X handle on the site was taken from the GitHub profile README; both need the owner's confirmation.
 - Open: whether Rust/Tauri and security tooling join the Skills section.
@@ -49,6 +49,7 @@ None are binding (confirmed). The 2026-12 redesign retired the illustrated avata
 - `public/projects/quorum.png`: the Quorum terminal, from its own repository.
 - `public/data/junction.bin.gz`: 947 tracks exported from the Traffic Intelligence repository, smoothed and eased apart by `scripts/traffic.mjs`. 844 are in the replay and all 947 are in the long exposure. If a new bake changes those numbers, change them in `README.md` and `DESIGN.md` too.
 - No photograph of the owner is on hand.
+- Merged pull requests, each linked from the site: [usemoss/moss#373](https://github.com/usemoss/moss/pull/373) and [Sravan1011/Slingshot#1](https://github.com/Sravan1011/Slingshot/pull/1).
 - Live demos and repositories are listed per project in `src/lib/content.ts`; the GitHub profile README at github.com/SiddhantSwan12 carries the same project claims and figures.
 - Not on hand: testimonials, press, client logos, or usage metrics beyond the self-reported figures in the resume. Future work must not fabricate them.
 

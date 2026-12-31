@@ -22,6 +22,23 @@ export const capture = {
   repo: "https://github.com/SiddhantSwan12/Traffic_Analysis_Agent",
 };
 
+/** The sections, in page order. The header, the menu and the About sign link to them by `id`. */
+export const sections = [
+  { id: "about", label: "About" },
+  { id: "traffic-intelligence", label: "Projects" },
+  { id: "experience", label: "Experience" },
+  { id: "skills", label: "Skills" },
+  { id: "contributions", label: "Contributions" },
+  { id: "education", label: "Education" },
+  { id: "certificates", label: "Certificates" },
+  { id: "contact", label: "Contact" },
+];
+
+export const about = [
+  "I’m a software engineer in Pune. I studied electronics and telecommunication, and taught myself most of the software I write.",
+  "I build backend systems and applied AI end to end: the model, the API, the tests and the page you open.",
+];
+
 export type SocialLink = { label: string; href: string };
 export const socials: SocialLink[] = [
   { label: "GitHub", href: "https://github.com/SiddhantSwan12" },
@@ -151,6 +168,29 @@ export const moreProjects: Project[] = [
   },
 ];
 
+/** Pull requests merged into repositories that belong to other people. */
+export const contributions = [
+  {
+    name: "Moss",
+    repo: "usemoss/moss",
+    number: 373,
+    title: "A Vercel AI SDK cookbook for Moss",
+    description:
+      "Moss is an open-source retrieval and inference engine for AI agents. I wrote the worked example that gives a Vercel AI SDK agent its search: a script that seeds an index, a command-line agent with streaming, and the setup guide.",
+    merged: "July 2026",
+    href: "https://github.com/usemoss/moss/pull/373",
+  },
+  {
+    name: "Slingshot",
+    repo: "Sravan1011/Slingshot",
+    number: 1,
+    title: "Anomaly detection for a student wellness dashboard",
+    description: "A team project. I added an Isolation Forest model, the data and training pipeline behind it, and AI-written notes for counsellors.",
+    merged: "February 2026",
+    href: "https://github.com/Sravan1011/Slingshot/pull/1",
+  },
+];
+
 export const skillGroups: { label: string; items: string[] }[] = [
   {
     label: "Languages",
@@ -186,8 +226,17 @@ export const education = {
   location: "Pune",
 };
 
+/** The degree as a bus route, one stop a year. */
+export const route = [
+  { year: "2022", title: "Joined VIT Pune", text: "In November, for electronics and telecommunication." },
+  { year: "2023", title: "Won a silver medal", text: "At Technoxian World Robotics, with a line-following robot." },
+  { year: "2024", title: "First internships", text: "Mignited Technologies in Pune, then Grant Thornton China, remotely." },
+  { year: "2025", title: "SOC analyst", text: "Six months triaging security alerts at Geeks Solutions." },
+  { year: "2026", title: "Graduated", text: "In May, after three months as a Python developer at Enovate IT." },
+];
+
 /** `href` is the issuer's public page for the credential; leave it out when there is none. */
-export const certifications: { title: string; issuer: string; year?: string; href?: string }[] = [
+export const certifications: { title: string; issuer: string; year: string; href?: string; award?: boolean }[] = [
   {
     title: "McKinsey Forward Program",
     issuer: "McKinsey & Company",
@@ -220,6 +269,6 @@ export const certifications: { title: string; issuer: string; year?: string; hre
     href: "https://learn.nvidia.com/certificates?id=sxITnY1kRN-ya1qv7BqH7Q",
   },
   { title: "Advanced Quantum Computing, QxQ", issuer: "Qubit by Qubit, Google", year: "2024" },
-  { title: "Technoxian World Robotics, silver medal", issuer: "Award for a line-following robot", year: "2023" },
+  { title: "Technoxian World Robotics, silver medal", issuer: "Award for a line-following robot", year: "2023", award: true },
 ];
 

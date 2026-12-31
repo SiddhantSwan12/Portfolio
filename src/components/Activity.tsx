@@ -1,6 +1,6 @@
 import { getGitHubStats } from "@/lib/github";
 
-const LEVEL = ["bg-tar/10", "bg-board/35", "bg-board/60", "bg-board/80", "bg-board"];
+const LEVEL = ["bg-paint/12", "bg-go/40", "bg-go/65", "bg-go/85", "bg-go"];
 
 /** The last year on GitHub. Renders nothing when the calendar can't be fetched. */
 export async function Activity() {

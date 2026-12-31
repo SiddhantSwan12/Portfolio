@@ -6,6 +6,7 @@ import { honk } from "@/lib/horn";
 import { useScene } from "@/lib/scroll";
 import { ContactForm } from "./ContactForm";
 import { Painted } from "./Painted";
+import { Zebra } from "./Poster";
 
 /** The page ends stuck behind a lorry, which is how most journeys here do. */
 export function TruckBack() {
@@ -15,6 +16,7 @@ export function TruckBack() {
 
   return (
     <section ref={ref} id="contact" aria-labelledby="contact-title" className="scene truck">
+      <Zebra />
       <div className="truck-body">
         <Garland />
         <div className="truck-slogan">
