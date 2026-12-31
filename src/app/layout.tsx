@@ -1,36 +1,22 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, JetBrains_Mono } from "next/font/google";
+import { Overpass, Overpass_Mono } from "next/font/google";
 import Script from "next/script";
 import { education, profile, siteUrl, socials } from "@/lib/content";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
+// Overpass descends from Highway Gothic, the lettering of road signs.
+const overpass = Overpass({ variable: "--font-overpass", subsets: ["latin", "latin-ext"] });
+const overpassMono = Overpass_Mono({ variable: "--font-overpass-mono", subsets: ["latin"] });
 
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
-  subsets: ["latin"],
-  weight: ["500"],
-});
-
-const TITLE = `${profile.name} — Software Engineer`;
+const TITLE = `${profile.name}, software engineer`;
 const DESCRIPTION =
-  "Software engineer building backend and GenAI systems with Python, FastAPI, LLMs and Next.js. B.Tech ECE, VIT Pune 2026. Open to SWE and AI/ML roles.";
+  "Backend systems and applied AI. See 947 road users my own system tracked, race two payments through a toll gate, size a trade and clean up dictation, all in the page.";
 
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   metadataBase: new URL(siteUrl),
   alternates: { canonical: "/" },
-  icons: {
-    icon: [
-      { url: "/favicon.png", sizes: "96x96", type: "image/png" },
-      { url: "/favicon-192.png", sizes: "192x192", type: "image/png" },
-    ],
-    apple: "/apple-touch-icon.png",
-  },
   openGraph: {
     title: TITLE,
     description: DESCRIPTION,
@@ -39,13 +25,13 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_IN",
   },
+  twitter: { card: "summary_large_image" },
 };
 
-// viewport-fit=cover lets the phone action bar pad itself past the home indicator.
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  viewportFit: "cover",
+  themeColor: "#131418",
 };
 
 // Structured data so search engines connect the site, GitHub and LinkedIn to one person.
@@ -68,19 +54,20 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      className={`${overpass.variable} ${overpassMono.variable} antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-background text-on-background transition-colors duration-300">
+      <body>
         {children}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c") }}
         />
         <Script
-          id="theme-init"
+          id="signal-init"
           strategy="beforeInteractive"
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem("theme");var p=window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t||p;}catch(e){document.documentElement.dataset.theme="dark";}})();`,
+            // The opening light shows once per visit, at the top of the page, unless motion is reduced.
+            __html: `(function(){try{if(!location.hash&&!sessionStorage.getItem("signal")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.dataset.signal="on";}catch(e){}})();`,
           }}
         />
       </body>

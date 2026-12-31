@@ -1,20 +1,23 @@
 # Siddhant Swan's portfolio
 
-The source for **[siddhantswan.vercel.app](https://siddhantswan.vercel.app)**: a single-page site with my projects, experience and résumé.
+The source for **[siddhantswan.vercel.app](https://siddhantswan.vercel.app)**: a single page where the main projects can be operated, not only read about. The whole page is a road. It opens on my name painted across a junction in Pune, with road users my Traffic Intelligence project tracked there driving over it.
 
 ## Stack
 
 - [Next.js 16](https://nextjs.org) (App Router, Turbopack), React 19 and TypeScript
 - Tailwind CSS v4, with design tokens in `src/app/globals.css`
-- Framer Motion for animation, Simple Icons for brand marks
+- WebGL 2 for the hero, written directly with no 3D library
 - Hosted on Vercel, deployed from `main`
 
 ## How it works
 
-- **Content is data.** Projects, roles, skills and credentials live in [`src/lib/content.ts`](src/lib/content.ts). The page, site search, metadata and social image all read from it.
-- **Static, with fresh GitHub data.** The page is prerendered. The contribution calendar is fetched on the server and refreshed hourly, and the section says so when the data is unavailable.
+- **The hero is real data.** [`scripts/bake-junction.mjs`](scripts/bake-junction.mjs) maps the tracker's output from image to ground coordinates and packs it into `public/data/junction.bin.gz` (about 160 KB). [`src/lib/junction`](src/lib/junction) decodes and draws it.
+- **The traffic is cleaned, and says so.** Tracked boxes shiver and overlap, and solid vehicles can't. [`scripts/traffic.mjs`](scripts/traffic.mjs) sizes each road user from its box, smooths its path, turns it only as far as it rolls, and eases it clear of the others and of the divider. That moves road users 0.15 m at the median and under 1.4 m for 95% of the replay. 844 of the 947 tracks are replayed; the rest were duplicates, stayed off the road or could not be cleared. The long exposure draws all 947.
+- **Scenes run project logic.** The wallet race, the position sizing and the dictation cleaner follow the code in their repositories.
+- **Content is data.** Projects, roles, skills and credentials live in [`src/lib/content.ts`](src/lib/content.ts). The page, menu and metadata read from it.
+- **Static, with fresh GitHub data.** The page is prerendered. The contribution calendar is fetched on the server and refreshed hourly, and is left out when the data is unavailable.
 - **Keyboard friendly.** `Ctrl K` or `⌘K` opens a menu that searches sections, projects and actions.
-- **Themes and motion.** The light or dark theme is set before first paint, and animations respect the reduced-motion setting.
+- **Motion follows the scroll.** [`src/lib/scroll.ts`](src/lib/scroll.ts) gives each scene its progress, and CSS does the rest. Reduced motion gets finished scenes and a still junction, and the traffic can be paused.
 - **Contact form.** Messages go through [Web3Forms](https://web3forms.com), so there is no backend to run. Its access key is public by design. Drafts stay in the browser tab until sent.
 
 ## Run it locally
@@ -39,10 +42,11 @@ Then open http://localhost:3000. No environment variables are needed.
 
 ```
 src/
-  app/          page, layout, global styles, sitemap, robots and social image
-  components/   page sections and interactive UI
-  lib/          content, GitHub data and the theme-toggle sound
-public/         résumé, screenshots, logos and other assets
+  app/          page, layout, global styles, sitemap, robots, icons and social image
+  components/   the opening, one component per scene, the menu and the contact form
+  lib/          content, GitHub data, the junction scene and project logic
+scripts/        turns tracker output into the opening's data file, and the typeface into road lettering
+public/         résumé, capture data and images
 ```
 
 The visual system is documented in [DESIGN.md](DESIGN.md).

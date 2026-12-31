@@ -25,31 +25,30 @@ He ships end to end: deployed, authenticated, latency-measured systems rather th
 
 ## Operating Context
 
-- Content lives in `src/lib/content.ts`, the single source of truth. `DESIGN.md` documents the visual system as shipped (regenerated 2026-11-07 by `/impeccable document`); its machine-readable sidecar is `.impeccable/design.json`.
+- Content lives in `src/lib/content.ts`, the single source of truth. `DESIGN.md` documents the visual system, in which the whole page is a road.
 - Deployed on Vercel from the `main` branch of github.com/SiddhantSwan12/Portfolio. Dev server: `npm run dev` on port 3000; production check: `npm run build` then `npm run start`.
-- The GitHub Activity section fetches public GitHub data server-side with hourly revalidation and degrades to an empty grid when the unauthenticated API rate-limits.
+- The GitHub Activity section fetches public GitHub data server-side with hourly revalidation and is left out when that data is unavailable.
 - The contact form posts to Web3Forms with a public access key; the resume is served from `public/resume.pdf`.
 - Two live demos sleep on free tiers (Render for FairWork, Streamlit Community Cloud for the quant dashboard). FairWork wakes on the first visit, which can take a minute or so; the Streamlit app waits for the visitor to press its wake-up button. Their cards say so.
 
 ## Capabilities and Constraints
 
-- Stack: Next.js 16 (App Router, Turbopack), React 19, Tailwind CSS v4, framer-motion, simple-icons, TypeScript.
-- Sections in order: hero, experience (four roles), projects (eight cards), GitHub activity, skills, education and credentials, footer. Dark and light themes, persisted in localStorage.
+- Stack: Next.js 16 (App Router, Turbopack), React 19, Tailwind CSS v4, TypeScript, and WebGL 2 for the hero.
+- Sections in order: hero and Traffic Intelligence, SecureWallet, Quorum, OpenDictate, earlier work (four projects), experience (four roles), skills, education and certificates, GitHub activity, contact. One committed look, with no light or dark switch.
 - Facts on the site must match `public/resume.pdf` for titles, dates and figures.
-- Project status vocabulary: **Live** = deployed and reachable; **Shipped** = released but not hosted (an installer, a local lab); **Archived** = no public build.
 - Open: the resume links a different LinkedIn slug than the site, and the X handle on the site was taken from the GitHub profile README; both need the owner's confirmation.
 - Open: whether Rust/Tauri and security tooling join the Skills section.
 
 ## Brand Commitments
 
-None are binding (confirmed). The illustrated avatar (a One Piece character), the samurai banner, the lofi player and the keyboard-sound theme toggle are all open to change in future work. The name, email address and social handles are facts, not brand choices.
+None are binding (confirmed). The 2026-12 redesign retired the illustrated avatar, the samurai banner, the lofi player and the keyboard sounds. The name, email address and social handles are facts, not brand choices.
 
 ## Evidence on Hand
 
 - `public/resume.pdf`: the authoritative record of roles, dates, figures and certifications.
-- `public/projects/`: screenshots for Athena.ai, FairWork, Traffic Intelligence and Quorum. No screenshots yet for OpenDictate, SecureWallet, the Quant Analytics Dashboard or CommunityAI; generative covers stand in.
-- `public/logos/`: employer and university marks (Enovate, Geeks Solutions, Grant Thornton, Mignited, VIT Pune).
-- `public/profilePhoto.png` is an illustrated avatar, not a photograph. `public/banner.jpg` and `public/banner_night.png` are an illustrated scene whose provenance is unrecorded.
+- `public/projects/quorum.png`: the Quorum terminal, from its own repository.
+- `public/data/junction.bin.gz`: 947 tracks exported from the Traffic Intelligence repository, smoothed and eased apart by `scripts/traffic.mjs`. 844 are in the replay and all 947 are in the long exposure. If a new bake changes those numbers, change them in `TruckBack.tsx`, `README.md` and `DESIGN.md` too.
+- No photograph of the owner is on hand.
 - Live demos and repositories are listed per project in `src/lib/content.ts`; the GitHub profile README at github.com/SiddhantSwan12 carries the same project claims and figures.
 - Not on hand: testimonials, press, client logos, or usage metrics beyond the self-reported figures in the resume. Future work must not fabricate them.
 

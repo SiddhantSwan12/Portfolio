@@ -4,18 +4,22 @@ export const siteUrl = "https://siddhantswan.vercel.app";
 
 export const profile = {
   name: "Siddhant Swan",
-  handle: "SiddhantSwan",
-  headline: "Software Engineer · Backend & GenAI",
-  subheadline: "Python · FastAPI · LLMs · Next.js — building real-world AI systems.",
-  availability: "Open to SWE / AI roles",
-  tagline:
-    "I build backend and GenAI systems end to end: RAG pipelines, LLM products, and the APIs and interfaces that ship them. B.Tech in Electronics & Telecommunication from VIT Pune, class of 2026.",
-  intro: [
-    "Most recently I built production API features at Enovate IT and triaged SIEM alerts as a SOC analyst intern at Geeks Solutions. Looking for full-time Software Engineer, AI/ML Engineer or Full-Stack roles.",
-  ],
+  role: "Software engineer working on backend systems and applied AI.",
+  headline: "Software engineer, backend and applied AI",
   email: "swansiddhant9@gmail.com",
   resumeUrl: "/resume.pdf",
-  avatar: "/profilePhoto.png",
+};
+
+/** The drone capture behind the hero. Counts are per tracked identity, from the published results. */
+export const capture = {
+  roadUsers: 947,
+  motorcycles: 470,
+  cars: 213,
+  people: 233,
+  seconds: 399,
+  length: "six minutes and 39 seconds",
+  live: "https://traffic-analysis-agent.vercel.app",
+  repo: "https://github.com/SiddhantSwan12/Traffic_Analysis_Agent",
 };
 
 export type SocialLink = { label: string; href: string };
@@ -30,210 +34,124 @@ export type Experience = {
   org: string;
   role: string;
   period: string;
-  location?: string;
-  active?: boolean;
-  logo: {
-    initials: string;
-    wordmark: string;
-    src: string;
-  };
+  location: string;
+  /** What the milestone reads. Months count both ends of the period. */
+  stone: { year: string; months: number };
   bullets: string[];
-  tags: string[];
 };
 
 export const experiences: Experience[] = [
   {
     org: "Enovate IT Outsourcing Pvt. Ltd.",
     role: "Python Developer Intern",
-    period: "Jan 2026 — Mar 2026",
+    period: "Jan to Mar 2026",
     location: "Pune",
-    logo: { initials: "E", wordmark: "Enovate", src: "/logos/enovate.png" },
+    stone: { year: "2026", months: 3 },
     bullets: [
       "Built and extended 5+ backend features in a production codebase with Python, FastAPI and Django REST Framework, under senior-engineer guidance.",
       "Debugged and refactored 3 DRF API endpoints, cutting average response time by ~20% and improving readability for long-term maintenance.",
       "Delivered across 2 agile sprints with daily standups, shipping assigned tasks on schedule through the 3-month contract.",
     ],
-    tags: ["Python", "FastAPI", "DRF", "REST"],
   },
   {
     org: "Geeks Solutions",
     role: "SOC Analyst Intern",
-    period: "Jul 2025 — Dec 2025",
+    period: "Jul to Dec 2025",
     location: "Nashik",
-    logo: { initials: "GS", wordmark: "Geeks", src: "/logos/geeks-solutions.png" },
+    stone: { year: "2025", months: 6 },
     bullets: [
       "Monitored and triaged SIEM-flagged security alerts daily, averaging 80+ alerts a week across multiple threat categories.",
       "Wrote Python scripts to automate parts of the log-review process, reducing time spent on manual checks by ~35%.",
       "Applied Cyber Threat Intelligence (arcX CTI 101) in daily analyst work, reviewing 500+ log entries over the internship.",
     ],
-    tags: ["Python", "SOC", "SIEM", "Threat Intel"],
   },
   {
     org: "Grant Thornton China (致同)",
     role: "Business Development Outreach Consultant",
-    period: "Oct 2024 — Nov 2024",
+    period: "Oct to Nov 2024",
     location: "Remote",
-    logo: { initials: "GT", wordmark: "Grant Thornton", src: "/logos/grant-thornton.png" },
+    stone: { year: "2024", months: 2 },
     bullets: [
       "Ran outreach research targeting prospective clients across APAC markets.",
       "Drafted prospect lists and briefing notes used by senior consultants for client conversations.",
       "Worked cross-culturally across India–China time zones.",
     ],
-    tags: ["BD Strategy", "APAC", "Research"],
   },
   {
     org: "Mignited Technologies and Solutions Pvt. Ltd.",
     role: "Intern",
-    period: "Jul 2024 — Aug 2024",
+    period: "Jul to Aug 2024",
     location: "Pune",
-    logo: { initials: "MT", wordmark: "Mignited", src: "/logos/mignited.png" },
+    stone: { year: "2024", months: 2 },
     bullets: ["Early hands-on software internship."],
-    tags: ["Software"],
   },
 ];
 
-export type ProjectStatus = "Live" | "Shipped" | "Building" | "Archived";
-export type ProjectCover = "orbits" | "mesh" | "waveform";
-export type ProjectCoverCopy = { left: string; right: string; center: string; footer: string[] };
+/** Projects with an exhibit of their own on the page, in page order. */
+export const exhibits = [
+  { id: "traffic-intelligence", name: "Traffic Intelligence" },
+  { id: "securewallet", name: "SecureWallet" },
+  { id: "quorum", name: "Quorum" },
+  { id: "opendictate", name: "OpenDictate" },
+];
+
 export type Project = {
+  id: string;
   name: string;
-  status: ProjectStatus;
   year: string;
-  /** One line for the compact list; the description carries the depth. */
-  summary: string;
   description: string;
-  tech: string[];
-  cover: ProjectCover;
-  coverCopy?: ProjectCoverCopy;
-  image?: string;
+  stack: string;
   href?: string;
-  hrefLabel?: string;
-  repo?: string;
+  repo: string;
   note?: string;
-  /** Featured projects get the full treatment at the top of the section. */
-  featured?: boolean;
 };
 
-/** Stable DOM id for a project, so the menu can jump straight to it. */
-export const projectId = (name: string) =>
-  `project-${name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`;
-
-export const projects: Project[] = [
+export const moreProjects: Project[] = [
   {
-    name: "Traffic Intelligence",
-    status: "Live",
-    year: "2026",
-    featured: true,
-    summary: "Drone-footage traffic analysis with persistent vehicle tracking and a web dashboard.",
-    description:
-      "Drone-footage traffic analysis built for the FlytBase Visual Hackathon. VisDrone-trained YOLO detections are tracked into persistent IDs through occlusion and crossing paths, parked vehicles are suppressed, and seven transport modes are resolved (LGV vs HGV by measured length). Ships annotated video, per-frame CSV and a report, surfaced in a web dashboard.",
-    tech: ["Python", "PyTorch", "Ultralytics YOLO", "OpenCV", "pandas", "FFmpeg"],
-    cover: "orbits",
-    coverCopy: { left: "Drone feed", right: "Tracks out", center: "YOLO", footer: ["Detect", "Track", "Report"] },
-    image: "/projects/traffic-intelligence.jpg",
-    href: "https://traffic-analysis-agent.vercel.app",
-    repo: "https://github.com/SiddhantSwan12/Traffic_Analysis_Agent",
-  },
-  {
-    name: "Quorum",
-    status: "Live",
-    year: "2026",
-    featured: true,
-    summary: "Trading terminal with a multi-agent research pipeline for US and Indian stocks.",
-    description:
-      "Trading terminal for US and Indian listings with the TradingAgents multi-agent pipeline wired into every symbol page. React + Vite front end over a FastAPI bridge for Yahoo Finance bars and streamed agent runs; discovers annual reports via SEC EDGAR and Screener, cites uploaded PDFs in agent runs, persists alerts to SQLite, and includes ratio analysis and a backtest lab.",
-    tech: ["React", "Vite", "Tailwind CSS", "FastAPI", "Python", "SQLite", "TradingAgents"],
-    cover: "mesh",
-    coverCopy: { left: "Market data", right: "Agent verdict", center: "Quorum", footer: ["Analysts", "Debate", "Risk"] },
-    image: "/projects/quorum-terminal.jpg",
-    href: "https://quorum-terminal.vercel.app",
-    repo: "https://github.com/SiddhantSwan12/quorum-trading-terminal",
-    note: "The hosted front end runs on a simulated feed; real quotes and agent runs need the FastAPI server.",
-  },
-  {
-    name: "SecureWallet",
-    status: "Shipped",
-    year: "2026",
-    featured: true,
-    summary: "Digital-wallet app and security lab with planted, fixed and regression-tested vulnerabilities.",
-    description:
-      "A local digital-wallet app built to practise application security. Transfers hold money invariants (no negative balances, atomic moves, idempotent retries), and an opt-in lab plants eight vulnerabilities, plus three found in self-review, each reproduced, remediated and regression-tested. Includes an ASVS 4.0.3 self-assessment, a STRIDE threat model and CI running Semgrep, gitleaks, Trivy, CodeQL and a ZAP baseline.",
-    tech: ["TypeScript", "Node.js", "PostgreSQL", "Docker", "Playwright", "Semgrep", "OWASP ZAP", "GitHub Actions"],
-    cover: "orbits",
-    coverCopy: { left: "Request", right: "Ledger", center: "Invariant", footer: ["Reproduce", "Remediate", "Verify"] },
-    repo: "https://github.com/SiddhantSwan12/AppSec",
-  },
-  {
-    name: "OpenDictate",
-    status: "Shipped",
-    year: "2026",
-    summary: "Offline voice dictation for Windows, built with Tauri and Rust.",
-    description:
-      "Free, offline voice dictation for Windows: hold a shortcut, speak, release, and the text lands in whatever app has focus. A Tauri/Rust port of the open-source BetterWispr running Parakeet or Whisper on-device, with filler-word cleanup, voice commands, custom vocabulary, correction learning and local meeting notes through Ollama. Ships as a Windows installer.",
-    tech: ["Rust", "Tauri", "React", "TypeScript", "Whisper", "Ollama"],
-    cover: "waveform",
-    coverCopy: { left: "Mic in", right: "Text out", center: "ASR", footer: ["Parakeet", "Whisper", "Cleanup"] },
-    href: "https://github.com/SiddhantSwan12/openDictate/releases/latest",
-    hrefLabel: "Download",
-    repo: "https://github.com/SiddhantSwan12/openDictate",
-  },
-  {
+    id: "athena",
     name: "Athena.ai",
-    status: "Live",
     year: "2025",
-    summary: "Multi-domain RAG assistant for finance, health and education.",
     description:
-      "Full-stack AI assistant spanning finance, health and education — React/Next.js front end with a Python (Langchain + FastAPI) backend. 90% classification accuracy with sub-300ms API response latency, plus reusable voice-to-text routing and a domain-switching UI.",
-    tech: ["React", "Next.js", "Python", "Langchain", "FastAPI", "Supabase", "Gemini", "Tavily"],
-    cover: "orbits",
-    image: "/projects/athena-ai.png",
+      "One assistant for finance, health and education questions. It routes each question to the right domain with 90% classification accuracy and answers in under 300 ms, by text or voice.",
+    stack: "Next.js, Python, LangChain, FastAPI, Supabase, Gemini, Tavily",
     href: "https://atheenaai.vercel.app",
     repo: "https://github.com/SiddhantSwan12/Athena_AI",
   },
   {
+    id: "fairwork",
     name: "FairWork",
-    status: "Live",
     year: "2025",
-    summary: "Freelance marketplace with smart-contract escrow on Polygon.",
     description:
-      "Decentralized freelance marketplace on the Polygon Amoy testnet. React/Next.js front end plus a Python AI arbitration pipeline; smart-contract escrow removes platform trust. REST flows validated for concurrency, upload and timeout edge cases.",
-    tech: ["React", "Next.js", "Python", "Solidity", "Polygon", "XMTP", "Supabase", "IPFS"],
-    cover: "mesh",
-    image: "/projects/fairwork.png",
+      "A freelance marketplace where a smart contract on the Polygon Amoy testnet holds the money in escrow, and a Python AI pipeline helps settle disputes.",
+    stack: "Next.js, Python, Solidity, Polygon, XMTP, Supabase, IPFS",
     href: "https://fair-work-escrow.onrender.com",
     repo: "https://github.com/SiddhantSwan12/AI_Boomi_fair_work",
-    note: "Hosted on Render's free tier: the first load can take a minute or so while the server wakes.",
+    note: "The free server sleeps, so the first visit can take a minute or so.",
   },
   {
+    id: "quant",
     name: "Quant Analytics Dashboard",
-    status: "Live",
     year: "2025",
-    summary: "Live pairs-trading analytics on Binance Futures tick data.",
     description:
-      "Real-time pairs-trading analytics: Binance Futures tick data streamed over WebSockets, persisted to SQLite and resampled into multi-timeframe OHLCV, with OLS hedge ratio, z-score, rolling correlation and ADF stationarity tests, threshold alerts and a Groq-powered market Q&A assistant.",
-    tech: ["Python", "Streamlit", "pandas", "SQLite", "Plotly", "Binance", "Statsmodels", "Groq"],
-    cover: "mesh",
-    coverCopy: { left: "Tick feed", right: "Signals", center: "Z-score", footer: ["OHLCV", "Spread", "ADF"] },
+      "Pairs trading on live Binance Futures ticks: streamed over WebSockets, resampled into candles, then tested for hedge ratio, z-score, rolling correlation and stationarity, with threshold alerts.",
+    stack: "Python, Streamlit, pandas, SQLite, Plotly, statsmodels, Groq",
     href: "https://siddhantswan.streamlit.app",
     repo: "https://github.com/SiddhantSwan12/quant_analytics_application",
-    note: "Hosted on Streamlit Community Cloud: if it is asleep, press the wake-up button on the page and give it a moment.",
+    note: "If the app is asleep, press its wake-up button and give it a moment.",
   },
   {
+    id: "communityai",
     name: "CommunityAI",
-    status: "Archived",
     year: "2024",
-    summary: "Meeting transcription and content moderation with Whisper and a Discord bot.",
     description:
-      "AI platform for meeting transcription and content moderation. A clean-OOP Python/FastAPI backend auto-extracts minutes and action items at ~90% accuracy; a React dashboard and Discord bot cut manual moderation workload by 70%.",
-    tech: ["React", "Python", "FastAPI", "OpenAI Whisper", "Streamlit", "Discord API"],
-    cover: "waveform",
-    coverCopy: { left: "Voice in", right: "Actions out", center: "AI", footer: ["Transcript", "Minutes", "Moderation"] },
+      "Transcribes meetings into minutes and action items at about 90% accuracy. Its Discord bot cut manual moderation work by 70%.",
+    stack: "React, Python, FastAPI, Whisper, Streamlit, Discord API",
     repo: "https://github.com/SanvedN/communityAI",
+    note: "Archived. The code is public; there is no hosted version.",
   },
 ];
 
 export const skillGroups: { label: string; items: string[] }[] = [
-  { label: "Top", items: ["Python", "Machine Learning", "Large Language Models"] },
   {
     label: "Languages",
     items: ["Python", "JavaScript", "TypeScript", "SQL", "C++", "Bash", "Solidity"],
@@ -248,7 +166,7 @@ export const skillGroups: { label: string; items: string[] }[] = [
   },
   {
     label: "AI / ML",
-    items: ["TensorFlow", "PyTorch", "OpenCV", "Langchain", "NLP", "Object Detection", "Computer Vision"],
+    items: ["LLMs", "PyTorch", "TensorFlow", "LangChain", "OpenCV", "Object detection", "NLP"],
   },
   {
     label: "Cloud & DevOps",
@@ -256,17 +174,16 @@ export const skillGroups: { label: string; items: string[] }[] = [
   },
   {
     label: "Testing",
-    items: ["Pytest", "Postman", "Functional Testing", "Edge Cases"],
+    items: ["Pytest", "Postman", "Functional testing", "Edge cases"],
   },
 ];
 
 export const education = {
   school: "Vishwakarma Institute of Technology (VIT Pune)",
   degree: "B.Tech, Electronics & Telecommunication Engineering",
-  period: "Nov 2022 — May 2026",
+  period: "Nov 2022 to May 2026",
   gpa: "8.31 / 10",
   location: "Pune",
-  logo: "/logos/vit-pune.png",
 };
 
 /** `href` is the issuer's public page for the credential; leave it out when there is none. */
@@ -302,7 +219,7 @@ export const certifications: { title: string; issuer: string; year?: string; hre
     year: "2024",
     href: "https://learn.nvidia.com/certificates?id=sxITnY1kRN-ya1qv7BqH7Q",
   },
-  { title: "Advanced Quantum Computing — QxQ", issuer: "Qubit by Qubit · Google", year: "2024" },
-  { title: "Technoxian World Robotics — Silver Medal", issuer: "Award · Line-following robot", year: "2023" },
+  { title: "Advanced Quantum Computing, QxQ", issuer: "Qubit by Qubit, Google", year: "2024" },
+  { title: "Technoxian World Robotics, silver medal", issuer: "Award for a line-following robot", year: "2023" },
 ];
 

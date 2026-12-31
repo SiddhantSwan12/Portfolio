@@ -1,230 +1,1453 @@
 @import "tailwindcss";
 
-/* Design tokens — see DESIGN.md ("The Dark Workbench"). */
+/*
+ * Design tokens. See DESIGN.md. Every colour is one you would meet on an Indian road, and each
+ * keeps its road meaning: green boards give directions, amber warns, red forbids, blue informs.
+ */
 @theme {
-  /* Surfaces (darkest -> lightest) */
-  --color-background: #000000;
-  --color-surface: #000000;
-  --color-surface-container-lowest: #050506;
-  --color-surface-container-low: #0d0d10;
-  --color-surface-container: #121216;
-  --color-surface-container-high: #19191d;
-  --color-surface-container-highest: #222227;
-  --color-surface-variant: #202024;
-  --color-surface-bright: #25252a;
+  --color-night: #08090c;
+  --color-tar: #131418;
+  --color-paint: #f5f3eb;
+  --color-amber: #ffbe0b;
+  --color-stop: #d91f17;
+  --color-go: #00a35c;
+  --color-board: #006b43;
+  --color-info: #0a49a6;
 
-  /* Content / text */
-  --color-primary: #ffffff;
-  --color-on-primary: #2f3131;
-  --color-on-background: #e4e1e6;
-  --color-on-surface: #e4e1e6;
-  --color-on-surface-variant: #c4c7c8;
-  /* 6.2:1 on #000 and 5.7:1 on the lightest container: AA at every size it is used at. */
-  --color-text-muted: #8b8b94;
+  --font-sans: var(--font-overpass), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-overpass-mono), ui-monospace, monospace;
 
-  /* Structure */
-  --color-border-subtle: #1d1d22;
-  --color-outline: #8e9192;
-  --color-outline-variant: #444748;
-
-  /* Status accents (signal dots only) */
-  --color-live: #10b981;
-  --color-building: #f59e0b;
-  --color-idle: #71717a;
-  --color-error: #ffb4ab;
-
-  /* Fonts */
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
-
-  /* Radius scale (DESIGN.md) */
-  --radius-DEFAULT: 0.25rem;
-  --radius-lg: 0.5rem;
-  --radius-xl: 0.75rem;
-
-  /* Layout */
-  --spacing-container: 1200px;
-
-  /* Motion — heavy-but-smooth premium easing */
-  --ease-premium: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-:root {
-  color-scheme: dark;
-  --grid-line: #242428;
-  --grid-lines: url("data:image/svg+xml,%3Csvg width='284' height='112' viewBox='0 0 284 112' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 .5H284M.5 0V112' stroke='%23242428' stroke-width='1' stroke-dasharray='1 6'/%3E%3C/svg%3E");
-  --ambient-glow: transparent;
-  --contrib-level-0: #19191d;
-  --contrib-level-1: #333337;
-  --contrib-level-2: #5d5f5f;
-  --contrib-level-3: #8e9192;
-  --contrib-level-4: #e4e1e6;
-}
+@layer base {
+  html {
+    color-scheme: dark;
+    background: var(--color-tar);
+    scroll-behavior: smooth;
+  }
 
-html[data-theme="light"] {
-  color-scheme: light;
-  --color-background: #ffffff;
-  --color-surface: #ffffff;
-  --color-surface-container-lowest: #f7f7f5;
-  --color-surface-container-low: #efefec;
-  --color-surface-container: #e7e7e3;
-  --color-surface-container-high: #deded8;
-  --color-surface-container-highest: #d1d1ca;
-  --color-surface-variant: #d8d8d2;
-  --color-surface-bright: #fafaf8;
-  --color-primary: #111114;
-  --color-on-primary: #ffffff;
-  --color-on-background: #19191c;
-  --color-on-surface: #19191c;
-  --color-on-surface-variant: #454548;
-  --color-text-muted: #64646a;
-  --color-error: #b3261e;
-  --color-border-subtle: #dfdfda;
-  --color-outline: #55555a;
-  --color-outline-variant: #b9b9b2;
-  --grid-line: rgba(17, 17, 20, 0.2);
-  --grid-lines: url("data:image/svg+xml,%3Csvg width='284' height='112' viewBox='0 0 284 112' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 .5H284M.5 0V112' stroke='%23111114' stroke-opacity='.2' stroke-width='1' stroke-dasharray='1 6'/%3E%3C/svg%3E");
-  --ambient-glow: rgba(17, 17, 20, 0.035);
-  --contrib-level-0: #e7e7e3;
-  --contrib-level-1: #cfcfc8;
-  --contrib-level-2: #a8a8a0;
-  --contrib-level-3: #6f6f73;
-  --contrib-level-4: #19191c;
-}
+  body {
+    background: var(--color-tar);
+    color: var(--color-paint);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    overflow-x: clip;
+  }
 
-html {
-  scroll-behavior: smooth;
-}
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
 
-/* Keyboard focus in the palette's key: one ring for every control that does not draw its own. */
-:focus-visible {
-  outline: 2px solid var(--color-outline);
-  outline-offset: 2px;
-}
+  p {
+    text-wrap: pretty;
+  }
 
-/* Jump targets stop below the 64px fixed header instead of under it */
-section[id] {
-  scroll-margin-top: 5rem;
-}
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+  }
 
-/* Phone action bar: a landscape phone has no height to spare for it */
-@media (max-height: 440px) {
-  .mobile-bar {
-    display: none;
+  ::selection {
+    background: var(--color-amber);
+    color: var(--color-tar);
+  }
+
+  button,
+  summary,
+  label:has(input) {
+    cursor: pointer;
   }
 }
 
-body {
-  font-family: var(--font-sans);
-  background-image:
-    var(--grid-lines),
-    radial-gradient(80rem 40rem at 50% -10%, var(--ambient-glow), transparent 60%);
-  background-position:
-    center top,
-    center top;
-  background-size:
-    284px 112px,
-    auto;
-  background-attachment: fixed;
+/* Full width with road-shoulder margins. */
+@utility bleed {
+  width: 100%;
+  padding-inline: clamp(1rem, 2.6vw, 2.75rem);
 }
 
-.cursor-layer {
+/* Overpass sits high in its line box; this centres it in a control. */
+@utility btn {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 0.5rem;
+  padding: 0.2rem clamp(0.85rem, 1.6vw, 1.35rem) 0;
+  font-size: clamp(1rem, 1.2vw, 1.125rem);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  transition:
+    background-color 160ms,
+    color 160ms;
+}
+
+@utility link {
+  text-decoration: underline;
+  text-decoration-thickness: 0.1em;
+  text-underline-offset: 0.2em;
+  text-decoration-color: color-mix(in oklab, currentColor 50%, transparent);
+  transition: text-decoration-color 160ms;
+  &:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+/* Sentence-sized statements inside a scene. */
+@utility shout {
+  font-weight: 900;
+  font-size: clamp(2.5rem, 7.4vw, 7.5rem);
+  line-height: 0.88;
+  letter-spacing: -0.05em;
+}
+
+@utility subtitle {
+  font-weight: 850;
+  font-size: clamp(1.45rem, 2.4vw, 2.1rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+/* A commercial number plate. */
+@utility plate {
+  border: 2px solid var(--color-tar);
+  border-radius: 0.375rem;
+  background: var(--color-amber);
+  padding: 0.35rem 0.75rem 0.15rem;
+  color: var(--color-tar);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+/* --- Signal --------------------------------------------------------------------------------- */
+
+.signal {
   display: none;
 }
-
-@media (pointer: fine) {
-  .cursor-layer {
-    display: block;
-  }
-}
-
-.theme-pixel-wipe {
+html[data-signal="on"] .signal {
   position: fixed;
-  z-index: 9999;
-  top: 0;
-  left: var(--offset-x, 0px);
-  bottom: 0;
+  inset: 0;
+  z-index: 60;
   display: grid;
-  grid-template-columns: repeat(var(--grid-cols, 8), var(--cell-w, 284px));
-  grid-template-rows: repeat(var(--grid-rows, 10), var(--cell-h, 112px));
-  pointer-events: none;
-  contain: layout style paint;
-  overflow: hidden;
-  perspective: 1400px;
+  background: var(--color-stop);
+  color: #2b0300;
+  transition: clip-path 620ms cubic-bezier(0.7, 0, 0.2, 1) 330ms;
+  clip-path: circle(150% at 50% 50%);
+}
+.signal-lens {
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-go);
+  clip-path: circle(0% at 50% 50%);
+  transition: clip-path 380ms cubic-bezier(0.3, 0, 0.1, 1);
+}
+/* Fresnel ribs, as on a signal lens. */
+.signal::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: repeating-radial-gradient(circle at 50% 50%, transparent 0 1.6vmax, rgb(0 0 0 / 0.07) 1.6vmax 2vmax);
+}
+.signal-face {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5svh;
+}
+.signal-line {
+  text-align: center;
+  font-size: clamp(1.5rem, 3.2vw, 3rem);
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+}
+.signal[data-state="green"] .signal-lens {
+  clip-path: circle(150% at 50% 50%);
+}
+html[data-signal="on"] .signal[data-state="green"] {
+  color: #00301a;
+  clip-path: circle(0% at 50% 50%);
 }
 
-.theme-pixel-wipe > span {
-  /* Flat fill so only transform + opacity animate (GPU-composited, no repaint). */
-  background: var(--pixel-bg);
+/* --- Hero ----------------------------------------------------------------------------------- */
+
+.stage-shade {
+  background: linear-gradient(to top, rgb(6 7 10 / 0.92) 0%, rgb(6 7 10 / 0.7) 20%, transparent 46%);
+}
+.stage-shade::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgb(6 7 10 / 0.96) 34%, rgb(6 7 10 / 0.75) 52%, transparent 72%);
   opacity: 0;
-  transform: scale(0.55) rotateX(55deg);
-  transform-origin: center;
-  animation: pixel-theme 560ms var(--ease-premium) forwards;
-  animation-delay: var(--delay);
-  will-change: transform, opacity;
-  backface-visibility: hidden;
+  transition: opacity 600ms;
 }
-
-@keyframes pixel-theme {
-  0% {
-    opacity: 0;
-    transform: scale(0.55) rotateX(55deg);
+.stage[data-phase="drone"] .stage-shade::after {
+  opacity: 1;
+}
+.caption {
+  position: absolute;
+  inset: auto 0 0;
+  pointer-events: none;
+  transition:
+    opacity 420ms var(--ease-out-quint),
+    transform 800ms var(--ease-out-quint);
+}
+.caption :is(a, button) {
+  pointer-events: auto;
+}
+.stage:not([data-phase="street"]) .caption-street,
+.stage:not([data-phase="counting"]) .caption-counting,
+.stage:not([data-phase="drone"]) .caption-drone {
+  opacity: 0;
+}
+.stage:not([data-phase="street"]) .caption-street {
+  transform: translateY(4rem);
+}
+.stage:is([data-phase="street"], [data-phase="rising"]) :is(.caption-counting, .caption-drone),
+.stage[data-phase="counting"] .caption-drone {
+  transform: translateY(35svh);
+}
+.stage[data-phase="drone"] .caption-counting {
+  transform: translateY(-30svh);
+}
+/* Hidden captions lie over the visible one, so their buttons must let clicks through. */
+.stage:not([data-phase="street"]) .caption-street *,
+.stage:not([data-phase="drone"]) .caption-drone * {
+  pointer-events: none;
+}
+.tally {
+  display: block;
+  height: 46svh;
+  font-size: 34svh;
+  font-weight: 900;
+  line-height: 46svh;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  transform: translateY(8svh) scale(0.92, 1.85);
+  transform-origin: 0 72%;
+}
+@media (max-width: 47.99rem) {
+  .tally {
+    height: 34svh;
+    font-size: min(50vw, 25svh);
+    line-height: 34svh;
   }
-  30% {
-    opacity: 1;
-    transform: scale(1) rotateX(0deg);
-  }
-  70% {
-    opacity: 1;
-    transform: scale(1) rotateX(0deg);
-  }
-  100% {
-    opacity: 0;
-    transform: scale(1.03) rotateX(0deg);
-  }
 }
 
-/* Expandable project rows (native <details>) */
-.project-row > summary::-webkit-details-marker {
-  display: none;
-}
-.project-row-chevron {
-  transition: transform 220ms var(--ease-premium);
-}
-.project-row[open] .project-row-chevron {
-  transform: rotate(180deg);
-}
-
-/* Selection in the monochrome key */
-::selection {
-  background: rgba(228, 225, 230, 0.16);
-}
-
-/* Quiet, on-brand scrollbar */
-::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
-}
-::-webkit-scrollbar-track {
-  background: var(--color-background);
-}
-::-webkit-scrollbar-thumb {
-  background: var(--color-surface-container-high);
-  border-radius: 9999px;
-  border: 2px solid var(--color-background);
-}
-::-webkit-scrollbar-thumb:hover {
-  background: var(--color-outline-variant);
-}
-
-/* Respect reduced-motion: kill transforms/animations */
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   *,
   *::before,
   *::after {
     animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
-    scroll-behavior: auto !important;
+    transition-delay: 0s !important;
+  }
+}
+
+/* --- Scenes ---------------------------------------------------------------------------------
+ * `--in` runs 0 to 1 as a scene climbs the screen, `--p` 0 to 1 while it is pinned. Both default
+ * to a finished state, so a page without scripts shows every scene complete.
+ */
+
+.scene {
+  --in: 1;
+  --p: 1;
+  position: relative;
+  background: var(--bg);
+  color: var(--fg);
+}
+.tone-board {
+  --bg: var(--color-board);
+  --fg: var(--color-paint);
+}
+.tone-toll {
+  --bg: var(--color-amber);
+  --fg: var(--color-tar);
+}
+.tone-limit {
+  --bg: var(--color-paint);
+  --fg: var(--color-tar);
+}
+.tone-silence {
+  --bg: var(--color-stop);
+  --fg: var(--color-paint);
+}
+.tone-poles,
+.tone-road {
+  --bg: var(--color-tar);
+  --fg: var(--color-paint);
+}
+
+/* A zebra crossing that rises ahead of the scene: the stripes first, then the gaps between them. */
+.zebra {
+  position: absolute;
+  inset: auto 0 100%;
+  height: 52svh;
+  display: flex;
+  overflow: clip;
+  pointer-events: none;
+}
+.zebra i {
+  flex: 1;
+  margin-inline: -0.5px;
+  background: var(--bg);
+  transform-origin: 50% 100%;
+  --late: 0;
+  transform: scaleY(clamp(0, calc(var(--in) * 3.1 - 0.1 - var(--i) * 0.045 - var(--late)), 1));
+}
+.zebra i:nth-child(even) {
+  --late: 1.15;
+}
+
+.poster {
+  overflow: visible;
+}
+.poster-words {
+  display: grid;
+  gap: 1.6svh;
+  padding-top: 5.5rem;
+}
+.poster-word {
+  display: block;
+  height: 33svh;
+  transform-origin: 50% 100%;
+  --up: clamp(0, calc((var(--in) - 0.12 - var(--i) * 0.14) * 1.55), 1);
+  transform: perspective(70svh) rotateX(calc((1 - var(--up)) * 78deg));
+}
+.poster-words[data-count="1"] .poster-word {
+  height: 58svh;
+}
+.poster-sign {
+  transform: rotate(calc((1 - var(--in)) * -200deg)) scale(calc(0.4 + var(--in) * 0.6));
+}
+@media (max-width: 47.99rem) {
+  .poster-word {
+    height: 21svh;
+  }
+  .poster-words[data-count="1"] .poster-word {
+    height: 30svh;
+  }
+}
+
+/* Range inputs: a lane line with a big puck on it. */
+input[type="range"] {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 3rem;
+  background: transparent;
+  cursor: grab;
+}
+input[type="range"]:active {
+  cursor: grabbing;
+}
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 3px;
+  background: currentColor;
+}
+input[type="range"]::-moz-range-track {
+  height: 6px;
+  border-radius: 3px;
+  background: currentColor;
+}
+input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 2.1rem;
+  height: 2.1rem;
+  margin-top: calc(-1.05rem + 3px);
+  border-radius: 50%;
+  background: var(--color-stop);
+  border: 5px solid var(--color-paint);
+  box-shadow: 0 0 0 3px var(--color-tar);
+}
+input[type="range"]::-moz-range-thumb {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: var(--color-stop);
+  border: 5px solid var(--color-paint);
+  box-shadow: 0 0 0 3px var(--color-tar);
+}
+
+/* --- Header and menu ------------------------------------------------------------------------ */
+
+.housing {
+  pointer-events: auto;
+  display: flex;
+  min-height: 2.75rem;
+  align-items: center;
+  border-radius: 0.6rem;
+  background: var(--color-night);
+  color: var(--color-paint);
+  font-weight: 800;
+  white-space: nowrap;
+  box-shadow: 0 0 0 2px rgb(245 243 235 / 0.16);
+}
+.housing-item {
+  display: flex;
+  min-height: 2.75rem;
+  align-items: center;
+  border-radius: 0.6rem;
+  padding: 0.15rem 0.95rem 0;
+}
+@media (max-width: 39.99rem) {
+  a.housing-item {
+    display: none;
+  }
+}
+.housing-item:hover {
+  background: var(--color-amber);
+  color: var(--color-tar);
+}
+.lamp {
+  width: 0.95rem;
+  height: 0.95rem;
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--lamp) 22%, #08090c);
+  transition:
+    background-color 300ms,
+    box-shadow 300ms;
+}
+.lamp[data-lamp="stop"] {
+  --lamp: var(--color-stop);
+}
+.lamp[data-lamp="amber"] {
+  --lamp: var(--color-amber);
+}
+.lamp[data-lamp="go"] {
+  --lamp: #12d47c;
+}
+.lamp[data-on="true"] {
+  background: var(--lamp);
+  box-shadow: 0 0 0.9rem 0.1rem color-mix(in oklab, var(--lamp) 65%, transparent);
+}
+.menu {
+  margin: 8svh auto auto;
+  width: min(40rem, calc(100vw - 1.5rem));
+  border-radius: 0.9rem;
+  background: var(--color-night);
+  color: var(--color-paint);
+  outline: 3px solid var(--color-amber);
+}
+dialog::backdrop {
+  background: rgb(6 7 10 / 0.72);
+}
+
+/* --- Highway board (Traffic Intelligence) --------------------------------------------------- */
+
+.board {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(0.9rem, 2svh, 2rem);
+  min-height: calc(100svh - 2rem);
+  border: clamp(4px, 0.45vw, 7px) solid var(--color-paint);
+  border-radius: clamp(1.2rem, 2.4vw, 2.4rem);
+  padding: 4.3rem clamp(1rem, 2.4vw, 2.4rem) clamp(1rem, 1.6vw, 1.6rem);
+  transform-origin: 50% -20%;
+  transform: perspective(140svh) rotateX(calc((1 - var(--in)) * -58deg));
+}
+.board-rows {
+  width: 100%;
+  border-collapse: collapse;
+}
+.board-rows tr {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: end;
+  gap: clamp(0.75rem, 3vw, 3.5rem);
+  padding-bottom: 0.35rem;
+  font-size: clamp(1.4rem, min(4.1vw, 5.7svh), 4rem);
+  font-weight: 850;
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+}
+.board-rows th {
+  text-align: left;
+  font-weight: inherit;
+}
+/* The rule under each row is its score; what the missing part cost is left in amber. */
+.board-rows tr::before,
+.board-rows tr::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: clamp(4px, 0.45vw, 7px);
+  transform-origin: 0 50%;
+  background: var(--color-amber);
+  transform: scaleX(var(--full));
+}
+.board-rows tr::after {
+  background: var(--color-paint);
+  transform: scaleX(var(--now));
+  transition: transform 700ms var(--ease-out-quint);
+}
+.board-lost {
+  color: var(--color-amber);
+  font-variant-numeric: tabular-nums;
+}
+.board-lost[data-lost="false"] {
+  opacity: 0.65;
+}
+
+/* --- Toll gate (SecureWallet) --------------------------------------------------------------- */
+
+.toll {
+  --read: 44%;
+  --write: 78%;
+  position: sticky;
+  top: 0;
+  display: grid;
+  height: 100svh;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  overflow: clip;
+  background: var(--bg);
+  transition: background-color 160ms;
+}
+.tone-toll[data-broken="true"] {
+  --bg: var(--color-stop);
+  --fg: var(--color-paint);
+}
+.tone-toll[data-broken="true"] .toll {
+  animation: jolt 420ms;
+}
+@keyframes jolt {
+  20% {
+    transform: translate(-1.2vw, 0.6vh) rotate(-0.4deg);
+  }
+  45% {
+    transform: translate(1vw, -0.4vh) rotate(0.3deg);
+  }
+  70% {
+    transform: translate(-0.5vw, 0.2vh);
+  }
+}
+.toll-head {
+  display: grid;
+  gap: 1rem 4vw;
+  align-items: end;
+  padding-block: 5rem 1.4rem;
+}
+.toll-head .shout {
+  font-size: clamp(2.3rem, min(6.4vw, 11svh), 6.6rem);
+}
+.toll-display {
+  border-radius: 0.8rem;
+  background: var(--color-night);
+  padding: 1rem 1.2rem 1.2rem;
+  color: var(--color-amber);
+}
+[data-broken="true"] .toll-display {
+  color: #ff5b4d;
+}
+.toll-road {
+  position: relative;
+  overflow: clip;
+  border-block: 0.7rem solid transparent;
+  border-image: repeating-linear-gradient(90deg, var(--color-tar) 0 2.6rem, var(--color-paint) 2.6rem 5.2rem) 12;
+  background: linear-gradient(var(--color-paint), var(--color-paint)) 0 50% / 100% 0 no-repeat, #24262c;
+}
+.toll-road::before {
+  content: "";
+  position: absolute;
+  inset: calc(50% - 3px) 0 auto;
+  height: 6px;
+  background: repeating-linear-gradient(90deg, var(--color-paint) 0 4vw, transparent 4vw 7vw);
+}
+.toll-line {
+  position: absolute;
+  inset-block: 0;
+  width: 0.9vw;
+  min-width: 6px;
+  background: var(--color-paint);
+}
+.toll-line span {
+  position: absolute;
+  left: calc(100% + 0.7vw);
+  top: 50%;
+  translate: 0 -50%;
+  background: #24262c;
+  padding: 0.3rem 0.5rem 0;
+  color: var(--color-paint);
+  font-size: clamp(1.1rem, 2.4vw, 2.3rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+.toll-read {
+  left: var(--read);
+}
+.toll-write {
+  left: var(--write);
+}
+.lorry {
+  --wide: min(40vw, 54svh);
+  position: absolute;
+  left: var(--read);
+  width: var(--wide);
+  bottom: calc(50% + 1.2svh);
+  transform: translateX(calc(var(--at) * 34vw - 100%));
+}
+.lorry[data-lane="1"] {
+  bottom: 1svh;
+}
+.lorry-note {
+  position: absolute;
+  top: 5%;
+  left: 2.5%;
+  z-index: 1;
+  color: var(--ink);
+  font-size: clamp(0.72rem, 1.5vw, 1.35rem);
+  font-weight: 800;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+.toll-barrier {
+  position: absolute;
+  left: calc(var(--read) + 0.2vw);
+  bottom: 0.4svh;
+  width: clamp(10px, 1.1vw, 18px);
+  height: 46%;
+  transform-origin: 50% 100%;
+  transform: rotate(82deg);
+  opacity: 0;
+  transition:
+    transform 300ms cubic-bezier(0.5, 0, 0.2, 1.3),
+    opacity 200ms;
+}
+.toll-barrier i {
+  display: block;
+  height: 100%;
+  border: 3px solid var(--color-paint);
+  border-radius: 4px;
+  background: repeating-linear-gradient(0deg, var(--color-stop) 0 1.5rem, var(--color-paint) 1.5rem 3rem);
+}
+.toll-barrier[data-armed="true"] {
+  opacity: 1;
+}
+.toll-barrier[data-down="true"] {
+  transform: none;
+}
+.toll-controls {
+  display: grid;
+  gap: 0.6rem 3vw;
+  align-items: center;
+  padding-block: 1.1rem;
+}
+@media (min-width: 64rem) {
+  .toll-head {
+    grid-template-columns: 1fr minmax(0, 27vw);
+  }
+  .toll-controls {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 22rem);
+  }
+}
+@media (max-width: 63.99rem) {
+  .toll {
+    --read: 53%;
+    --write: 81%;
+  }
+  .toll-display {
+    display: grid;
+    grid-template-columns: auto minmax(0, 14rem);
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.7rem 0.9rem;
+  }
+  .toll-display svg {
+    margin-top: 0;
+  }
+  .toll-head {
+    padding-top: 4.6rem;
+  }
+  .lorry {
+    --wide: min(50vw, 36svh);
+    transform: translateX(calc(var(--at) * 28vw - 100%));
+  }
+}
+
+/* --- Height limit (Quorum) ------------------------------------------------------------------ */
+
+.limit {
+  position: sticky;
+  top: 0;
+  display: grid;
+  height: 100svh;
+  grid-template: auto minmax(0, 1fr) auto / minmax(0, 1.25fr) minmax(0, 1fr);
+  overflow: clip;
+}
+.limit-head {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 0.8rem 4vw;
+  align-items: end;
+  padding-block: 5rem 1rem;
+}
+.limit-head .shout {
+  font-size: clamp(2.2rem, min(5.6vw, 10svh), 5.8rem);
+}
+.limit-foot {
+  grid-column: 1 / -1;
+  z-index: 1;
+  display: grid;
+  gap: 0.4rem 3.4vw;
+  align-items: center;
+  border-top: 5px solid var(--color-tar);
+  background: var(--bg);
+  padding-block: 0.9rem 1rem;
+}
+.limit-chart {
+  position: relative;
+}
+.limit-tag,
+.limit-stop span {
+  position: absolute;
+  right: 0.8rem;
+  pointer-events: none;
+  font-size: clamp(1rem, 1.7vw, 1.6rem);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.limit-tag {
+  translate: 0 -125%;
+  background: var(--bg);
+  padding: 0.2rem 0 0.1rem 0.5rem;
+}
+.limit-stop {
+  position: absolute;
+  inset-inline: 0;
+  height: 0.8rem;
+  translate: 0 -50%;
+  pointer-events: none;
+  background: var(--color-stop);
+}
+.limit-stop::before {
+  content: "";
+  position: absolute;
+  left: 46%;
+  top: 50%;
+  width: 3.2rem;
+  height: 3.2rem;
+  translate: -50% -50%;
+  border: 6px solid var(--color-paint);
+  border-radius: 50%;
+  background: var(--color-stop);
+  box-shadow: 0 0 0 4px var(--color-tar);
+}
+.limit-stop span {
+  top: 1.2rem;
+  color: #c2170f;
+}
+.limit-gantry {
+  --truck: min(30vw, 44svh);
+  --clear: 24svh;
+  position: relative;
+  border-left: 5px solid var(--color-tar);
+  background: color-mix(in oklab, var(--color-amber) 100%, transparent);
+}
+.gantry-truck {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: var(--truck);
+  translate: -50% 0;
+}
+.gantry-load {
+  position: absolute;
+  bottom: calc(var(--truck) * 0.306);
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: clip;
+  width: calc(var(--truck) * 0.86);
+  height: calc(var(--clear) * var(--load));
+  translate: -50% 0;
+  border: 4px solid var(--color-tar);
+  background:
+    repeating-linear-gradient(90deg, transparent 0 calc(25% - 3px), rgb(19 20 24 / 0.22) calc(25% - 3px) 25%),
+    repeating-linear-gradient(0deg, transparent 0 calc(var(--clear) / 5 - 3px), rgb(19 20 24 / 0.22) calc(var(--clear) / 5 - 3px) calc(var(--clear) / 5)), var(--color-paint);
+  color: var(--color-tar);
+  font-weight: 900;
+  line-height: 0.85;
+  letter-spacing: -0.05em;
+}
+.gantry-load span:first-child {
+  font-size: min(6.4vw, 9svh);
+  font-variant-numeric: tabular-nums;
+}
+.gantry-load span:last-child {
+  font-size: clamp(1rem, 1.6vw, 1.5rem);
+  letter-spacing: -0.02em;
+}
+.gantry-post {
+  position: absolute;
+  bottom: 0;
+  left: 6%;
+  width: 1.1vw;
+  min-width: 8px;
+  height: calc(var(--truck) * 0.306 + var(--clear) + 3.4rem);
+  background: var(--color-tar);
+}
+.gantry-post + .gantry-post {
+  left: auto;
+  right: 6%;
+}
+.gantry-bar {
+  position: absolute;
+  bottom: calc(var(--truck) * 0.306 + var(--clear) + 4px);
+  inset-inline: 3%;
+  z-index: 1;
+  display: grid;
+  height: 3.2rem;
+  place-items: center;
+  border: 4px solid var(--color-tar);
+  background: repeating-linear-gradient(-55deg, var(--color-stop) 0 1.7rem, var(--color-paint) 1.7rem 3.4rem);
+  transform-origin: 8% 50%;
+  transition: transform 260ms cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+.gantry-bar span {
+  border: 3px solid var(--color-tar);
+  background: var(--color-paint);
+  padding: 0.3rem 0.8rem 0.05rem;
+  font-size: clamp(0.9rem, 1.35vw, 1.25rem);
+  font-weight: 900;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.limit-gantry[data-hit="true"] .gantry-bar {
+  transform: rotate(-7deg) translateY(-1.6rem);
+}
+.limit-gantry[data-hit="true"] .gantry-load {
+  background-color: #ff8278;
+}
+@media (min-width: 64rem) {
+  .limit-head {
+    grid-template-columns: 1fr minmax(0, 32rem);
+  }
+  .limit-foot {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 17rem);
+  }
+}
+@media (max-width: 63.99rem) {
+  .limit {
+    grid-template: auto minmax(0, 0.85fr) minmax(0, 1.15fr) auto / 1fr;
+  }
+  .limit-head {
+    padding-block: 4.6rem 0.6rem;
+  }
+  .limit-head p {
+    font-size: 1rem;
+  }
+  .limit-gantry {
+    --truck: min(48vw, 18svh);
+    --clear: 10.5svh;
+    border-left: 0;
+    border-top: 5px solid var(--color-tar);
+  }
+  .gantry-bar {
+    height: 2.2rem;
+  }
+  .gantry-load span:first-child {
+    font-size: 4.6svh;
+  }
+}
+
+/* --- Hoarding ------------------------------------------------------------------------------- */
+
+.hoarding {
+  overflow: clip;
+  padding-block: 6svh 10svh;
+}
+.hoarding-pin {
+  position: relative;
+}
+.hoarding-board {
+  position: relative;
+  z-index: 1;
+  width: min(92vw, 150svh);
+  margin-inline: auto;
+  border: clamp(8px, 1.3vw, 20px) solid var(--color-tar);
+  transform-origin: 50% 100%;
+  transform: perspective(120svh) rotateX(calc((1 - var(--in)) * 52deg)) scale(calc(0.62 + var(--in) * 0.38));
+}
+.hoarding-legs {
+  height: 12svh;
+  margin-inline: auto;
+  width: min(64vw, 100svh);
+  background: linear-gradient(90deg, var(--color-tar) 1.6vw, transparent 1.6vw calc(50% - 0.8vw), var(--color-tar) calc(50% - 0.8vw) calc(50% + 0.8vw), transparent calc(50% + 0.8vw) calc(100% - 1.6vw), var(--color-tar) calc(100% - 1.6vw));
+}
+.hoarding figcaption {
+  border-top: 5px solid var(--color-tar);
+  padding-top: 1.1rem;
+}
+
+/* --- Silence zone (OpenDictate) ------------------------------------------------------------- */
+
+.silence {
+  position: sticky;
+  top: 0;
+  display: grid;
+  height: 100svh;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  overflow: clip;
+}
+.speech {
+  align-self: center;
+  font-size: clamp(2.3rem, min(7.4vw, 13svh), 8rem);
+  font-weight: 900;
+  line-height: 0.98;
+  letter-spacing: -0.055em;
+  text-wrap: wrap;
+}
+.speech[data-long="true"] {
+  font-size: clamp(1.7rem, min(5vw, 9svh), 5.4rem);
+}
+.speech-word {
+  display: inline-grid;
+  grid-template-columns: 1fr;
+  opacity: 0;
+  transition: grid-template-columns 520ms var(--ease-out-quint) calc(260ms + var(--n) * 45ms);
+}
+.speech-word > span {
+  min-width: 0;
+}
+.speech-word b {
+  display: inline-block;
+  padding-right: 0.24em;
+  font-weight: inherit;
+}
+.speech-word[data-said="true"] {
+  opacity: 1;
+}
+.speech-word[data-said="true"] b {
+  animation: said 260ms var(--ease-out-quint);
+}
+@keyframes said {
+  from {
+    transform: translateY(0.25em) scale(1.12);
+    opacity: 0;
+  }
+}
+.speech-word[data-removed="true"] b {
+  color: #4a0400;
+  transition:
+    transform 760ms cubic-bezier(0.5, -0.1, 0.9, 0.5) calc(var(--n) * 45ms),
+    opacity 100ms linear calc(660ms + var(--n) * 45ms);
+}
+.speech[data-cleaned="true"] .speech-word[data-removed="true"] {
+  grid-template-columns: 0fr;
+}
+.speech[data-cleaned="true"] .speech-word[data-removed="true"] b {
+  transform: translateY(90svh) rotate(var(--tip));
+  opacity: 0;
+}
+
+/* --- Direction boards (earlier work) -------------------------------------------------------- */
+
+.boards {
+  position: relative;
+  padding: 0 clamp(0.6rem, 2.6vw, 2.75rem) 16svh;
+}
+/* The pole they are bolted to. */
+.boards::before {
+  content: "";
+  position: absolute;
+  inset-block: -4svh 0;
+  left: 50%;
+  width: 3.4vw;
+  translate: -50% 0;
+  background: linear-gradient(90deg, #6e7078, #b9bbc2 40%, #55575e);
+}
+.boards li {
+  position: sticky;
+  top: calc(4.6rem + var(--i) * clamp(3.6rem, min(7.2vw, 11.5svh), 8rem));
+  margin-bottom: 7svh;
+}
+.info-board {
+  display: flex;
+  min-height: min(54svh, 34rem);
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+  border-radius: clamp(1.1rem, 2vw, 2rem);
+  outline: 4px solid var(--color-tar);
+  background: var(--color-info);
+  box-shadow: inset 0 0 0 clamp(6px, 0.7vw, 10px) var(--color-info), inset 0 0 0 clamp(10px, 1.1vw, 16px) var(--color-paint);
+  padding: clamp(1.5rem, 2.5vw, 2.5rem) clamp(1.6rem, 3vw, 3rem);
+}
+.info-name {
+  font-size: clamp(2.1rem, 5.7vw, 6.4rem);
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -0.055em;
+}
+@media (max-width: 47.99rem) {
+  .boards li {
+    top: calc(4.2rem + var(--i) * 3.9rem);
+  }
+  .info-board {
+    min-height: 0;
+  }
+}
+
+/* --- Milestones (experience) ---------------------------------------------------------------- */
+
+.miles-title {
+  padding-block: 7rem 2.5rem;
+}
+.miles-title svg {
+  height: 22svh;
+}
+@media (max-width: 47.99rem) {
+  .miles-title svg {
+    height: 13svh;
+  }
+}
+.miles-track {
+  display: flex;
+  flex-direction: column;
+  gap: 4rem;
+  padding: 1rem clamp(1rem, 2.6vw, 2.75rem) 5rem;
+}
+.miles-track > li {
+  display: grid;
+  gap: 1.6rem;
+}
+.stone {
+  display: grid;
+  width: 11rem;
+  grid-template-rows: 3.6rem auto auto auto;
+  justify-items: center;
+  overflow: clip;
+  border-radius: 5.5rem 5.5rem 0 0;
+  background: var(--color-paint);
+  padding-bottom: 1.1rem;
+  color: var(--color-tar);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+.stone-top {
+  display: grid;
+  width: 100%;
+  place-items: end center;
+  background: var(--color-amber);
+  padding-bottom: 0.45rem;
+  font-size: 1.6em;
+}
+.stone-count {
+  margin-top: 1.1rem;
+  font-size: 6.4em;
+  line-height: 0.82;
+}
+.stone-unit {
+  font-size: 1.5em;
+}
+.stone-place {
+  margin-top: 0.6rem;
+  font-size: 1.15em;
+  letter-spacing: -0.02em;
+}
+@media (min-width: 64rem) and (min-height: 36rem) {
+  .miles {
+    height: 480svh;
+  }
+  .miles-pin {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: clip;
+  }
+  .miles-title {
+    padding-block: 5.2rem 0;
+  }
+  .miles-track {
+    position: absolute;
+    bottom: 13svh;
+    left: 0;
+    width: max-content;
+    flex-direction: row;
+    align-items: end;
+    gap: 9vw;
+    padding: 0 9vw 0 6vw;
+    transform: translate3d(calc((1 - var(--in)) * 60vw + var(--p) * (100vw - 100%)), 0, 0);
+  }
+  .miles-track > li {
+    grid-template-columns: auto minmax(0, 40rem);
+    align-items: end;
+    gap: 2.6vw;
+  }
+  .stone {
+    width: 42svh;
+    grid-template-rows: 14.5svh auto auto auto;
+    border-radius: 21svh 21svh 0 0;
+    padding-bottom: 2.2svh;
+    font-size: 2.4svh;
+  }
+  .stone-top {
+    padding-bottom: 1.6svh;
+    font-size: 2.4em;
+  }
+  .stone-count {
+    font-size: 8.4em;
+  }
+  .mile-copy {
+    padding-bottom: 2.4svh;
+    font-size: clamp(1.0625rem, min(1.35vw, 2.4svh), 1.35rem);
+    font-weight: 600;
+  }
+  .miles-road {
+    position: absolute;
+    inset: auto 0 0;
+    height: 13svh;
+    border-top: 1.4svh solid transparent;
+    border-image: repeating-linear-gradient(90deg, var(--color-amber) 0 3.4rem, var(--color-night) 3.4rem 6.8rem) 20;
+    background: repeating-linear-gradient(90deg, var(--color-paint) 0 9vw, transparent 9vw 16vw) calc(var(--p) * -330vw) 55% / 16vw 0.9svh repeat-x, #24262c;
+  }
+}
+
+/* --- Lanes (skills) ------------------------------------------------------------------------- */
+
+.lanes {
+  height: 270svh;
+}
+.lanes-pin {
+  position: sticky;
+  top: 0;
+  display: grid;
+  height: 100svh;
+  grid-template: repeat(6, minmax(0, 1fr)) / minmax(0, 1fr);
+  overflow: clip;
+  padding-top: 4.4rem;
+}
+.lane {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.lane + .lane::before {
+  content: "";
+  position: absolute;
+  inset: -3px 0 auto;
+  height: 6px;
+  background: repeating-linear-gradient(90deg, var(--color-tar) 0 4.5vw, transparent 4.5vw 7.5vw);
+}
+
+.lane h3 {
+  padding-top: 0.5rem;
+  padding-inline: clamp(1rem, 2.6vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1.1;
+}
+.lane-window {
+  overflow: clip;
+}
+.lane ul {
+  display: flex;
+  width: max-content;
+  gap: 0.42em;
+  padding-inline: clamp(1rem, 2.6vw, 2.75rem);
+  font-size: clamp(2.2rem, min(8.2vw, 10.8svh), 8.5rem);
+  font-weight: 900;
+  line-height: 1.02;
+  letter-spacing: -0.055em;
+  white-space: nowrap;
+  will-change: transform;
+}
+.lane li:nth-child(even) {
+  color: #8d1108;
+}
+
+/* --- Truck back (contact) ------------------------------------------------------------------- */
+
+.truck {
+  --bg: var(--color-stop);
+  --fg: var(--color-paint);
+  overflow: clip;
+}
+.truck-body {
+  transform-origin: 50% 100%;
+  transform: scale(calc(0.72 + var(--in) * 0.28));
+}
+.truck-slogan {
+  display: grid;
+  grid-template-columns: 5432fr auto 7434fr;
+  align-items: center;
+  gap: 2vw;
+  background: var(--color-info);
+  padding: 4svh clamp(1rem, 2.6vw, 2.75rem);
+  color: var(--color-amber);
+}
+.truck-word {
+  height: 30svh;
+  overflow: visible;
+  filter: drop-shadow(0.35vw 0.35vw 0 var(--color-stop)) drop-shadow(0.3vw 0.3vw 0 var(--color-night));
+}
+.truck-horn {
+  display: grid;
+  width: min(24vw, 38svh);
+  aspect-ratio: 1;
+  place-items: center;
+  border: clamp(5px, 0.8vw, 12px) solid var(--color-amber);
+  border-radius: 50%;
+  outline: clamp(3px, 0.4vw, 6px) solid var(--color-night);
+  background: radial-gradient(circle, var(--color-stop) 62%, #b3140d 63%);
+  color: var(--color-paint);
+  transition: scale 120ms;
+}
+.truck-horn:hover {
+  scale: 1.05;
+}
+.truck-horn:active {
+  scale: 0.92;
+}
+.truck-horn:focus-visible {
+  outline-color: var(--color-paint);
+  outline-offset: 4px;
+}
+.truck-ok {
+  width: 58%;
+  height: 48%;
+}
+.truck-panel {
+  display: grid;
+  gap: 2rem 3vw;
+  align-items: center;
+  padding-block: clamp(2rem, 6svh, 4.5rem);
+}
+.truck-lamp {
+  width: clamp(5rem, 9vw, 9rem);
+}
+.truck-lamp[data-lit="true"] .truck-lamp-glass {
+  animation: brake 900ms;
+}
+@keyframes brake {
+  0%,
+  28%,
+  42%,
+  80% {
+    fill: #ffd9b8;
+  }
+  35%,
+  100% {
+    fill: #d91f17;
+  }
+}
+.number-plate {
+  max-width: 100%;
+  border: 4px solid var(--color-tar);
+  border-radius: 0.6rem;
+  background: var(--color-amber);
+  padding: 0.75rem 1.1rem 0.4rem;
+  color: var(--color-tar);
+  font-size: clamp(1.15rem, 2.15vw, 2.2rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+}
+.number-plate:hover {
+  background: var(--color-paint);
+}
+.truck-tape {
+  height: 3.2rem;
+  background: repeating-linear-gradient(-55deg, var(--color-stop) 0 3.2rem, var(--color-paint) 3.2rem 6.4rem);
+}
+@media (min-width: 64rem) {
+  .truck-panel {
+    grid-template-columns: auto minmax(0, 1fr) minmax(0, 31rem) auto;
+  }
+}
+@media (max-width: 63.99rem) {
+  .truck-lamp {
+    display: none;
+  }
+}
+@media (max-width: 47.99rem) {
+  .truck-slogan {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 1.6svh;
+    padding-block: 3svh;
+  }
+  .truck-word {
+    height: 15svh;
+  }
+  .truck-horn {
+    width: 44vw;
+  }
+}
+
+/* With motion reduced, nothing is pinned or tilted: each scene is simply finished. */
+@media (prefers-reduced-motion: reduce) {
+  .scene {
+    --in: 1 !important;
+  }
+}
+
+/* Small phones: the same pinned scenes with less air. */
+@media (max-width: 63.99rem) and (max-height: 45rem) {
+  .toll-head {
+    gap: 0.5rem;
+    padding-block: 4rem 0.7rem;
+  }
+  .toll-head .shout,
+  .limit-head .shout {
+    font-size: 1.8rem;
+  }
+  .toll-verdict {
+    margin-top: 0.4rem;
+    font-size: 1rem;
+  }
+  .toll-display {
+    grid-template-columns: auto 9rem;
+    padding: 0.5rem 0.8rem;
+  }
+  .toll-controls {
+    gap: 0.3rem;
+    padding-block: 0.6rem;
+  }
+  .toll-controls input {
+    height: 2.4rem;
+  }
+  .toll-source {
+    font-size: 0.8125rem;
+  }
+  .limit-head {
+    padding-block: 4rem 0.4rem;
+  }
+  .limit-head p {
+    font-size: 0.9375rem;
+    line-height: 1.25;
+  }
+  .limit-foot {
+    padding-block: 0.5rem;
+  }
+  .limit-more {
+    display: none;
+  }
+  .limit-gantry {
+    --truck: 6.4rem;
+    --clear: 3.3rem;
+  }
+  .gantry-bar {
+    height: 1.8rem;
+  }
+  .gantry-load span:first-child {
+    font-size: 1.7rem;
+  }
+  .gantry-load span:last-child {
+    font-size: 0.8rem;
+  }
+}
+
+/* Short screens: a tighter caption, and a darker road under it where they still meet. */
+@media (max-height: 45rem) and (max-width: 63.99rem) {
+  .caption-street p {
+    font-size: 1.16rem;
+  }
+  .caption-street p + div p {
+    font-size: 0.9375rem;
+  }
+  .caption-street .bleed {
+    row-gap: 0.8rem;
+    padding-bottom: 1rem;
+  }
+  .btn {
+    padding-inline: 0.56rem;
+    font-size: 0.95rem;
+  }
+  .stage[data-phase="street"] .stage-shade {
+    background: linear-gradient(to top, var(--color-night) 28%, rgb(8 9 12 / 0.7) 40%, transparent 56%);
+  }
+}
+
+/* The smallest phones, and any phone on its side, have no height to pin anything in: scenes scroll past. */
+@media (max-height: 34rem), (max-width: 63.99rem) and (max-height: 37.4rem) {
+  .scene:is(.tone-toll, .tone-limit, .tone-silence, .lanes) {
+    height: auto;
+  }
+  .toll,
+  .limit,
+  .silence,
+  .lanes-pin {
+    position: relative;
+    height: auto;
+    min-height: 100svh;
+  }
+  .toll {
+    grid-template-rows: auto 15rem auto;
+  }
+  .lorry {
+    --wide: min(40vw, 17rem);
+  }
+  .limit {
+    grid-template: auto 11rem 15rem auto / 1fr;
+  }
+  .limit-gantry {
+    --truck: 11rem;
+    --clear: 5.6rem;
+  }
+  .limit-more {
+    display: inline;
+  }
+  .gantry-load span:first-child {
+    font-size: 2.4rem;
+  }
+  .speech {
+    padding-block: 2.5rem;
+    font-size: 2.6rem;
+  }
+  .lanes-pin {
+    grid-template-rows: repeat(6, 5.5rem);
+  }
+  .lane ul {
+    font-size: 2.6rem;
+  }
+}
+@media (max-height: 34rem) and (orientation: landscape) {
+  .limit {
+    grid-template: auto 17rem auto / minmax(0, 1.25fr) minmax(0, 1fr);
+  }
+  .limit-gantry {
+    border-top: 0;
+    border-left: 5px solid var(--color-tar);
+  }
+}
+
+/* Short laptop windows. */
+@media (min-width: 64rem) and (max-height: 45rem) {
+  .board {
+    gap: 0.7rem;
+    padding-top: 3.7rem;
+  }
+  .board-rows tr {
+    font-size: min(3.6vw, 5svh);
+  }
+  .limit-gantry {
+    --truck: min(26vw, 36svh);
+    --clear: 19svh;
+  }
+  .gantry-bar {
+    height: 2.4rem;
   }
 }
