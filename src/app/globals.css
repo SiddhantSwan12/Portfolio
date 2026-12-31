@@ -15,6 +15,7 @@
   --color-info: #0a49a6;
 
   --font-sans: var(--font-overpass), ui-sans-serif, system-ui, sans-serif;
+  --font-road: var(--font-tarmac), var(--font-overpass), sans-serif;
   --font-mono: var(--font-overpass-mono), ui-monospace, monospace;
 
   --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
@@ -32,6 +33,7 @@
     color: var(--color-paint);
     font-family: var(--font-sans);
     font-size: 1.0625rem;
+    font-weight: 500;
     line-height: 1.55;
     overflow-x: clip;
   }
@@ -76,9 +78,9 @@
   align-items: center;
   gap: 0.5rem;
   border-radius: 0.5rem;
-  padding: 0.2rem clamp(0.85rem, 1.6vw, 1.35rem) 0;
+  padding: 0.2rem clamp(0.8rem, 1.6vw, 1.35rem) 0;
   font-size: clamp(1rem, 1.2vw, 1.125rem);
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: -0.01em;
   white-space: nowrap;
   transition:
@@ -97,19 +99,37 @@
   }
 }
 
-/* Sentence-sized statements inside a scene. */
+/*
+ * Three voices, three weights.
+ *   Paint (`shout`, --font-road): tall lettering, for what a crew would paint on the road.
+ *   Sign  (`subtitle`, 700): set at the open spacing of a real road sign.
+ *   Text  (`lead`, body, `note`, 500): for reading.
+ */
 @utility shout {
+  font-family: var(--font-road);
   font-weight: 900;
-  font-size: clamp(2.5rem, 7.4vw, 7.5rem);
-  line-height: 0.88;
-  letter-spacing: -0.05em;
+  font-size: clamp(3.3rem, 8.2vw, 8.4rem);
+  line-height: 0.93;
+  text-transform: uppercase;
 }
 
 @utility subtitle {
-  font-weight: 850;
-  font-size: clamp(1.45rem, 2.4vw, 2.1rem);
-  line-height: 1.08;
-  letter-spacing: -0.03em;
+  font-weight: 700;
+  font-size: clamp(1.3rem, 2.3vw, 2.3rem);
+  line-height: 1.16;
+  letter-spacing: -0.012em;
+}
+
+@utility lead {
+  font-weight: 500;
+  font-size: clamp(1.2rem, 1.65vw, 1.6rem);
+  line-height: 1.36;
+  letter-spacing: -0.005em;
+}
+
+@utility note {
+  font-size: 0.9375rem;
+  line-height: 1.42;
 }
 
 /* A commercial number plate. */
@@ -119,7 +139,7 @@
   background: var(--color-amber);
   padding: 0.35rem 0.75rem 0.15rem;
   color: var(--color-tar);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.2;
 }
 
@@ -165,9 +185,9 @@ html[data-signal="on"] .signal {
 .signal-line {
   text-align: center;
   font-size: clamp(1.5rem, 3.2vw, 3rem);
-  font-weight: 900;
-  line-height: 0.95;
-  letter-spacing: -0.04em;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
 }
 .signal[data-state="green"] .signal-lens {
   clip-path: circle(150% at 50% 50%);
@@ -392,7 +412,7 @@ input[type="range"]::-moz-range-thumb {
   border-radius: 0.6rem;
   background: var(--color-night);
   color: var(--color-paint);
-  font-weight: 800;
+  font-weight: 700;
   white-space: nowrap;
   box-shadow: 0 0 0 2px rgb(245 243 235 / 0.16);
 }
@@ -472,9 +492,9 @@ dialog::backdrop {
   gap: clamp(0.75rem, 3vw, 3.5rem);
   padding-bottom: 0.35rem;
   font-size: clamp(1.4rem, min(4.1vw, 5.7svh), 4rem);
-  font-weight: 850;
+  font-weight: 700;
   line-height: 1.12;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.015em;
 }
 .board-rows th {
   text-align: left;
@@ -543,7 +563,7 @@ dialog::backdrop {
   padding-block: 5rem 1.4rem;
 }
 .toll-head .shout {
-  font-size: clamp(2.3rem, min(6.4vw, 11svh), 6.6rem);
+  font-size: clamp(2.7rem, min(7.2vw, 12svh), 7.4rem);
 }
 .toll-display {
   border-radius: 0.8rem;
@@ -583,10 +603,11 @@ dialog::backdrop {
   background: #24262c;
   padding: 0.3rem 0.5rem 0;
   color: var(--color-paint);
-  font-size: clamp(1.1rem, 2.4vw, 2.3rem);
+  font-family: var(--font-road);
+  font-size: clamp(1.3rem, 3vw, 2.9rem);
   font-weight: 900;
   line-height: 1;
-  letter-spacing: -0.04em;
+  text-transform: uppercase;
 }
 .toll-read {
   left: var(--read);
@@ -612,7 +633,7 @@ dialog::backdrop {
   z-index: 1;
   color: var(--ink);
   font-size: clamp(0.72rem, 1.5vw, 1.35rem);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.15;
   white-space: nowrap;
 }
@@ -699,7 +720,7 @@ dialog::backdrop {
   padding-block: 5rem 1rem;
 }
 .limit-head .shout {
-  font-size: clamp(2.2rem, min(5.6vw, 10svh), 5.8rem);
+  font-size: clamp(2.6rem, min(6.4vw, 11svh), 6.6rem);
 }
 .limit-foot {
   grid-column: 1 / -1;
@@ -720,8 +741,8 @@ dialog::backdrop {
   right: 0.8rem;
   pointer-events: none;
   font-size: clamp(1rem, 1.7vw, 1.6rem);
-  font-weight: 900;
-  letter-spacing: -0.03em;
+  font-weight: 700;
+  letter-spacing: -0.01em;
   line-height: 1;
 }
 .limit-tag {
@@ -785,17 +806,18 @@ dialog::backdrop {
     repeating-linear-gradient(90deg, transparent 0 calc(25% - 3px), rgb(19 20 24 / 0.22) calc(25% - 3px) 25%),
     repeating-linear-gradient(0deg, transparent 0 calc(var(--clear) / 5 - 3px), rgb(19 20 24 / 0.22) calc(var(--clear) / 5 - 3px) calc(var(--clear) / 5)), var(--color-paint);
   color: var(--color-tar);
+  font-family: var(--font-road);
   font-weight: 900;
-  line-height: 0.85;
-  letter-spacing: -0.05em;
+  line-height: 0.9;
 }
 .gantry-load span:first-child {
-  font-size: min(6.4vw, 9svh);
+  font-size: min(7.6vw, 10.6svh);
   font-variant-numeric: tabular-nums;
 }
 .gantry-load span:last-child {
   font-size: clamp(1rem, 1.6vw, 1.5rem);
-  letter-spacing: -0.02em;
+  font-family: var(--font-sans);
+  font-weight: 700;
 }
 .gantry-post {
   position: absolute;
@@ -828,7 +850,7 @@ dialog::backdrop {
   background: var(--color-paint);
   padding: 0.3rem 0.8rem 0.05rem;
   font-size: clamp(0.9rem, 1.35vw, 1.25rem);
-  font-weight: 900;
+  font-weight: 700;
   line-height: 1.2;
   white-space: nowrap;
 }
@@ -912,9 +934,9 @@ dialog::backdrop {
 .speech {
   align-self: center;
   font-size: clamp(2.3rem, min(7.4vw, 13svh), 8rem);
-  font-weight: 900;
+  font-weight: 700;
   line-height: 0.98;
-  letter-spacing: -0.055em;
+  letter-spacing: -0.025em;
   text-wrap: wrap;
 }
 .speech[data-long="true"] {
@@ -994,10 +1016,10 @@ dialog::backdrop {
   padding: clamp(1.5rem, 2.5vw, 2.5rem) clamp(1.6rem, 3vw, 3rem);
 }
 .info-name {
-  font-size: clamp(2.1rem, 5.7vw, 6.4rem);
-  font-weight: 900;
-  line-height: 0.95;
-  letter-spacing: -0.055em;
+  font-size: clamp(1.95rem, 5.1vw, 5.7rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
 }
 @media (max-width: 47.99rem) {
   .boards li {
@@ -1041,9 +1063,9 @@ dialog::backdrop {
   background: var(--color-paint);
   padding-bottom: 1.1rem;
   color: var(--color-tar);
+  font-family: var(--font-road);
   font-weight: 900;
   line-height: 1;
-  letter-spacing: -0.04em;
 }
 .stone-top {
   display: grid;
@@ -1059,12 +1081,15 @@ dialog::backdrop {
   line-height: 0.82;
 }
 .stone-unit {
-  font-size: 1.5em;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 1.4em;
 }
 .stone-place {
   margin-top: 0.6rem;
   font-size: 1.15em;
-  letter-spacing: -0.02em;
+  font-family: var(--font-sans);
+  font-weight: 700;
 }
 @media (min-width: 64rem) and (min-height: 36rem) {
   .miles {
@@ -1112,7 +1137,7 @@ dialog::backdrop {
   .mile-copy {
     padding-bottom: 2.4svh;
     font-size: clamp(1.0625rem, min(1.35vw, 2.4svh), 1.35rem);
-    font-weight: 600;
+    font-weight: 500;
   }
   .miles-road {
     position: absolute;
@@ -1155,7 +1180,7 @@ dialog::backdrop {
 .lane h3 {
   padding-top: 0.5rem;
   padding-inline: clamp(1rem, 2.6vw, 2.75rem);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.1;
 }
 .lane-window {
@@ -1166,10 +1191,10 @@ dialog::backdrop {
   width: max-content;
   gap: 0.42em;
   padding-inline: clamp(1rem, 2.6vw, 2.75rem);
-  font-size: clamp(2.2rem, min(8.2vw, 10.8svh), 8.5rem);
+  font-family: var(--font-road);
+  font-size: clamp(2.9rem, min(8.2vw, 10.8svh), 8.5rem);
   font-weight: 900;
   line-height: 1.02;
-  letter-spacing: -0.055em;
   white-space: nowrap;
   will-change: transform;
 }
@@ -1252,6 +1277,10 @@ dialog::backdrop {
     fill: #d91f17;
   }
 }
+.truck-ask {
+  font-size: clamp(2.2rem, 3.9vw, 4.2rem);
+}
+
 .number-plate {
   max-width: 100%;
   border: 4px solid var(--color-tar);
@@ -1260,9 +1289,9 @@ dialog::backdrop {
   padding: 0.75rem 1.1rem 0.4rem;
   color: var(--color-tar);
   font-size: clamp(1.15rem, 2.15vw, 2.2rem);
-  font-weight: 900;
+  font-weight: 700;
   line-height: 1;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.01em;
   overflow-wrap: anywhere;
 }
 .number-plate:hover {

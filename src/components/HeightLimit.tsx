@@ -73,7 +73,7 @@ export function HeightLimit() {
           </h3>
           <p className="max-w-[34rem] text-lg font-bold leading-snug lg:text-xl lg:leading-snug">
             Drag the red line. Quorum sizes a trade from what you can lose, then holds it to limits set in advance.{" "}
-            <span className="limit-more">A tighter stop buys more shares, so it isn&apos;t automatically safer.</span>
+            <span className="limit-more">A tighter stop buys more shares, so it isn’t automatically safer.</span>
           </p>
         </div>
 
@@ -121,7 +121,7 @@ export function HeightLimit() {
             <rect x="8" y="0" width="284" height="52" rx="4" fill="var(--color-info)" />
             <path d={Array.from({ length: 15 }, (_, i) => `M${15 + i * 18.2} 11l7 9-7 9-7-9z`).join("")} fill="var(--color-amber)" />
             <rect x="96" y="32" width="108" height="24" rx="3" fill="var(--color-amber)" stroke="var(--color-tar)" strokeWidth="2.5" />
-            <text x="150" y="51" textAnchor="middle" fontSize="18" fontWeight="900" fill="var(--color-tar)">
+            <text x="150" y="51" textAnchor="middle" fontSize="20" fontFamily="var(--font-road)" fill="var(--color-tar)">
               {pct(share)}
             </text>
             <circle cx="32" cy="42" r="9" fill="var(--color-stop)" />
@@ -134,7 +134,7 @@ export function HeightLimit() {
 
         <div className="bleed limit-foot">
           <label className="block">
-            <span className="font-extrabold">Stop price</span>
+            <span className="font-bold">Stop price</span>
             <input type="range" min={STOP_MIN} max={STOP_MAX} value={stop} onChange={(e) => set(Number(e.target.value))} aria-valuetext={`₹${stop}`} />
           </label>
           <dl className="grid grid-cols-3 gap-x-6 leading-tight">
@@ -142,9 +142,9 @@ export function HeightLimit() {
             <Figure label="Position, limit 20%" value={pct(share)} bad={!pass} />
             <Figure label="Cost" value={inr(cost)} />
           </dl>
-          <p className="text-lg font-extrabold leading-snug" aria-live="polite">
+          <p className="text-lg font-bold leading-snug" aria-live="polite">
             {pass ? "The order can go through." : "Order refused before it is sent."}
-            <span className="block text-[0.9375rem] font-semibold">Prices here are simulated.</span>
+            <span className="block note font-medium">Prices here are simulated.</span>
           </p>
         </div>
       </div>
@@ -155,8 +155,8 @@ export function HeightLimit() {
 function Figure({ label, value, bad = false }: { label: string; value: string; bad?: boolean }) {
   return (
     <div className="flex flex-col-reverse justify-end">
-      <dt className="text-[0.9375rem] font-semibold">{label}</dt>
-      <dd className={`text-[clamp(1.35rem,2.6vw,2.4rem)] font-black tracking-[-0.04em] tabular-nums ${bad ? "text-stop" : ""}`}>{value}</dd>
+      <dt className="note font-medium">{label}</dt>
+      <dd className={`text-[clamp(1.35rem,2.6vw,2.4rem)] font-bold tracking-[-0.015em] tabular-nums ${bad ? "text-stop" : ""}`}>{value}</dd>
     </div>
   );
 }

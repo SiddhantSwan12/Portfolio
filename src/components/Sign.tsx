@@ -7,7 +7,7 @@ export function Sign({ kind, className = "" }: { kind: Kind; className?: string 
       <svg viewBox="0 0 200 200" aria-hidden className={className}>
         <polygon points="59,4 141,4 196,59 196,141 141,196 59,196 4,141 4,59" fill="#f5f3eb" />
         <polygon points="63,14 137,14 186,63 186,137 137,186 63,186 14,137 14,63" fill="#d91f17" />
-        <text x="100" y="120" textAnchor="middle" fontSize="54" fontWeight="900" letterSpacing="-2" fill="#f5f3eb">
+        <text x="100" y="123" textAnchor="middle" fontSize="66" fontFamily="var(--font-road)" fill="#f5f3eb">
           STOP
         </text>
       </svg>
@@ -19,7 +19,7 @@ export function Sign({ kind, className = "" }: { kind: Kind; className?: string 
       {kind === "height" ? (
         <g fill="#131418">
           <path d="M82 32h36l-18 20zM82 168h36l-18-20z" />
-          <text x="101" y="122" textAnchor="middle" fontSize="58" fontWeight="900" letterSpacing="-3">
+          <text x="101" y="124" textAnchor="middle" fontSize="70" fontFamily="var(--font-road)">
             20%
           </text>
         </g>

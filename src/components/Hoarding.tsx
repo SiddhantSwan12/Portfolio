@@ -10,14 +10,14 @@ export function Hoarding() {
         <div className="hoarding-board">
           <Image
             src={quorumShot}
-            alt="Quorum's overview screen: a watchlist of Indian stocks, a candlestick chart of Reliance and an order ticket with a stop and risk per trade"
+            alt="Quorum’s overview screen: a watchlist of Indian stocks, a candlestick chart of Reliance and an order ticket with a stop and risk per trade"
             sizes="100vw"
             className="block h-auto w-full"
             placeholder="blur"
           />
         </div>
         <div className="hoarding-legs" aria-hidden />
-        <figcaption className="bleed relative font-semibold leading-snug">
+        <figcaption className="bleed relative font-medium leading-snug">
           The live demo with Yahoo Finance prices. Its free server sleeps, so the first visit can take a minute. Agent research needs your own
           model key and runs locally.
         </figcaption>

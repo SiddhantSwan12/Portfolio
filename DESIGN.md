@@ -10,7 +10,7 @@ Tokens live in `src/app/globals.css`. Colours come from road signs and keep thei
 
 | Token | Value | On the road | On the page |
 | --- | --- | --- | --- |
-| `tar`, `night` | `#131418`, `#08090c` | Tarmac, unlit road | Opening, earlier work, experience, footer |
+| `tar`, `night` | `#131418`, `#08090c` | Tarmac, unlit road | Opening, earlier work, experience |
 | `paint` | `#f5f3eb` | Road marking | Text on dark, Quorum, education |
 | `amber` | `#ffbe0b` | Warning, toll | SecureWallet, skills, the main action |
 | `stop` | `#d91f17` | Stop, prohibition | OpenDictate, a failed check, the truck |
@@ -21,14 +21,18 @@ A scene fills the screen with one colour (`tone-*` sets `--bg` and `--fg`). Red 
 
 ## Type
 
-**Overpass** descends from Highway Gothic, the lettering on road signs. **Overpass Mono** is only for code.
+**Overpass** descends from Highway Gothic, the lettering on road signs. **Tarmac** is Overpass Black stood up 1.45 times as tall, the way letters are painted on a road; `scripts/bake-font.py` cuts it. **Overpass Mono** is only for code.
+
+There are three voices and three weights. Paint (900) is for what a crew would paint, sign lettering (700) keeps the open spacing of a real sign, and text (500) is for reading. Weight marks the few things that matter, so don't set a paragraph in bold.
 
 | Style | Use |
 | --- | --- |
 | `<Painted>` | Lettering stretched to fill its box, as on tarmac. Outlines are baked by `scripts/bake-lettering.py` |
-| `shout` | Scene headings |
-| `subtitle` | Headings inside a scene |
-| Body | At least 1.0625rem, semibold on coloured grounds |
+| `shout`, `--font-road` | Paint. Scene headings in capitals, and anything painted on a road, lorry or stone. Skills keep their own capitals |
+| `subtitle` | Sign. Headings inside a scene, and the opening caption |
+| `lead` | Text. Project descriptions |
+| Body | Text, 1.0625rem |
+| `note` | Text, 0.9375rem. Sources and conditions |
 
 ## Motion
 

@@ -52,7 +52,7 @@ export function Poster({
       <div className="bleed grid items-start gap-x-14 gap-y-6 pb-14 pt-7 sm:grid-cols-[auto_1fr] lg:pb-20 lg:pt-10">
         <Sign kind={sign} className="poster-sign size-28 sm:size-36 lg:size-[clamp(10rem,15vw,15rem)]" />
         <div className="grid gap-x-14 gap-y-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)]">
-          <div className="flex max-w-[46rem] flex-col gap-4 text-[clamp(1.25rem,1.75vw,1.7rem)] font-bold leading-[1.22] tracking-[-0.02em]">{children}</div>
+          <div className="flex max-w-[46rem] flex-col gap-4 lead">{children}</div>
           <div className="flex flex-col gap-5">
             <p className="flex flex-wrap gap-2.5">
               {links.map((l, i) => (
@@ -67,7 +67,7 @@ export function Poster({
                 </a>
               ))}
             </p>
-            <p className="font-semibold leading-normal">{stack}</p>
+            <p className="font-medium leading-normal">{stack}</p>
           </div>
         </div>
       </div>

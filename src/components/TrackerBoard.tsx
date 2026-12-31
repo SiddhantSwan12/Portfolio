@@ -43,7 +43,7 @@ export function TrackerBoard() {
               <h3 id="bench-title" className="shout lg:text-[min(7.4vw,12svh)]">
                 Take a part out
               </h3>
-              <p className="mt-3 max-w-[44rem] font-semibold leading-snug lg:text-xl lg:leading-snug">
+              <p className="mt-3 max-w-[44rem] font-medium leading-snug lg:text-xl lg:leading-snug">
                 The footage has no hand-labelled truth, so I scored the tracker on synthetic drone scenes, each built to break one thing.
               </p>
             </div>
@@ -54,8 +54,8 @@ export function TrackerBoard() {
                 <path d="M100 18c25 16 54 18 78 12 5 54 4 120-78 162C18 150 17 84 22 30c24 6 53 4 78-12z" fill="none" stroke="#131418" strokeWidth="4" />
               </svg>
               <p className="absolute inset-0 flex flex-col items-center justify-center pb-[4%] text-center">
-                <span className="text-[clamp(2rem,min(4.4vw,7.6svh),4.2rem)] font-black leading-[0.95] tracking-[-0.06em] tabular-nums">{picked.switches.toFixed(1)}</span>
-                <span className="text-[clamp(0.75rem,1vw,0.95rem)] font-extrabold leading-[1.05]">
+                <span className="text-[clamp(2rem,min(4.4vw,7.6svh),4.2rem)] font-road leading-[0.95] tabular-nums">{picked.switches.toFixed(1)}</span>
+                <span className="text-[clamp(0.75rem,1vw,0.95rem)] font-bold leading-[1.05]">
                   identity
                   <br />
                   switches
@@ -97,7 +97,7 @@ export function TrackerBoard() {
 
           <div className="grid items-end gap-x-12 gap-y-4 lg:grid-cols-[1fr_minmax(0,30rem)]">
             <fieldset>
-              <legend className="mb-2.5 font-extrabold">Run it without</legend>
+              <legend className="mb-2.5 font-bold">Run it without</legend>
               <div className="flex flex-wrap gap-2">
                 {OPTIONS.map((o) => (
                   <label
@@ -112,8 +112,8 @@ export function TrackerBoard() {
             </fieldset>
             <div>
               <p className="min-h-[3.9em] text-lg font-bold leading-snug lg:text-xl lg:leading-snug">{picked.finding}</p>
-              <p className="mt-2 text-[0.9375rem] leading-snug">
-                HOTA, higher is better; bars run from {MIN.toFixed(1)} to {MAX.toFixed(1)}. It compares versions of this tracker and doesn&apos;t predict accuracy
+              <p className="mt-2 note leading-snug">
+                HOTA, higher is better; bars run from {MIN.toFixed(1)} to {MAX.toFixed(1)}. It compares versions of this tracker and doesn’t predict accuracy
                 on real video.{" "}
                 <a href={benchmark.source} target="_blank" rel="noopener noreferrer" className="link font-bold">
                   Method and code

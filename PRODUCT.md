@@ -47,7 +47,7 @@ None are binding (confirmed). The 2026-12 redesign retired the illustrated avata
 
 - `public/resume.pdf`: the authoritative record of roles, dates, figures and certifications.
 - `public/projects/quorum.png`: the Quorum terminal, from its own repository.
-- `public/data/junction.bin.gz`: 947 tracks exported from the Traffic Intelligence repository, smoothed and eased apart by `scripts/traffic.mjs`. 844 are in the replay and all 947 are in the long exposure. If a new bake changes those numbers, change them in `TruckBack.tsx`, `README.md` and `DESIGN.md` too.
+- `public/data/junction.bin.gz`: 947 tracks exported from the Traffic Intelligence repository, smoothed and eased apart by `scripts/traffic.mjs`. 844 are in the replay and all 947 are in the long exposure. If a new bake changes those numbers, change them in `README.md` and `DESIGN.md` too.
 - No photograph of the owner is on hand.
 - Live demos and repositories are listed per project in `src/lib/content.ts`; the GitHub profile README at github.com/SiddhantSwan12 carries the same project claims and figures.
 - Not on hand: testimonials, press, client logos, or usage metrics beyond the self-reported figures in the resume. Future work must not fabricate them.

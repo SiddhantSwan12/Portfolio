@@ -62,7 +62,7 @@ export function SilenceZone() {
     <section ref={ref} aria-labelledby="silence-title" className="scene tone-silence h-[320svh]">
       <div className="silence">
         <div className="bleed flex flex-wrap items-center justify-between gap-x-8 gap-y-3 pt-20 lg:pt-24">
-          <h3 id="silence-title" className="text-[clamp(1.35rem,2.35vw,2.35rem)] font-extrabold leading-[1.08] tracking-[-0.03em]">
+          <h3 id="silence-title" className="subtitle">
             {cleaned ? `What gets typed, ${removed} ${removed === 1 ? "word" : "words"} quieter` : "What you said"}
           </h3>
           <div className="flex flex-wrap gap-2">
@@ -98,7 +98,7 @@ export function SilenceZone() {
 
         <div className="bleed grid items-end gap-x-12 gap-y-4 pb-6 lg:grid-cols-2 lg:pb-9">
           <label className="flex flex-col gap-2">
-            <span className="font-extrabold">Say something else</span>
+            <span className="font-bold">Say something else</span>
             <textarea
               value={text}
               maxLength={200}
@@ -109,11 +109,11 @@ export function SilenceZone() {
                 setText(e.target.value);
                 setClock(1);
               }}
-              className="w-full resize-none rounded-lg border-3 border-paint bg-transparent px-3.5 pb-1.5 pt-2.5 font-semibold leading-snug"
+              className="w-full resize-none rounded-lg border-3 border-paint bg-transparent px-3.5 pb-1.5 pt-2.5 font-medium leading-snug"
             />
           </label>
-          <div aria-live="polite" className="font-semibold leading-snug">
-            <span className="font-extrabold">Lands in your app as</span>
+          <div aria-live="polite" className="font-medium leading-snug">
+            <span className="font-bold">Lands in your app as</span>
             <p className="mt-2 rounded-lg bg-paint px-4 pb-2 pt-3 text-lg font-bold leading-snug text-tar">{result || "Nothing left to type."}</p>
           </div>
         </div>

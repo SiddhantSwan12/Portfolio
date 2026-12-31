@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Overpass, Overpass_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import Script from "next/script";
 import { education, profile, siteUrl, socials } from "@/lib/content";
 import "./globals.css";
@@ -7,6 +8,8 @@ import "./globals.css";
 // Overpass descends from Highway Gothic, the lettering of road signs.
 const overpass = Overpass({ variable: "--font-overpass", subsets: ["latin", "latin-ext"] });
 const overpassMono = Overpass_Mono({ variable: "--font-overpass-mono", subsets: ["latin"] });
+// Overpass Black stood up tall, the way letters are painted on tarmac. Written by scripts/bake-font.py.
+const tarmac = localFont({ src: "./fonts/tarmac.woff2", variable: "--font-tarmac", weight: "900" });
 
 const TITLE = `${profile.name}, software engineer`;
 const DESCRIPTION =
@@ -54,7 +57,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${overpass.variable} ${overpassMono.variable} antialiased`}
+      className={`${overpass.variable} ${overpassMono.variable} ${tarmac.variable} antialiased`}
     >
       <body>
         {children}

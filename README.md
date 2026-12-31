@@ -12,7 +12,7 @@ The source for **[siddhantswan.vercel.app](https://siddhantswan.vercel.app)**: a
 ## How it works
 
 - **The hero is real data.** [`scripts/bake-junction.mjs`](scripts/bake-junction.mjs) maps the tracker's output from image to ground coordinates and packs it into `public/data/junction.bin.gz` (about 160 KB). [`src/lib/junction`](src/lib/junction) decodes and draws it.
-- **The traffic is cleaned, and says so.** Tracked boxes shiver and overlap, and solid vehicles can't. [`scripts/traffic.mjs`](scripts/traffic.mjs) sizes each road user from its box, smooths its path, turns it only as far as it rolls, and eases it clear of the others and of the divider. That moves road users 0.15 m at the median and under 1.4 m for 95% of the replay. 844 of the 947 tracks are replayed; the rest were duplicates, stayed off the road or could not be cleared. The long exposure draws all 947.
+- **The traffic is cleaned.** Tracked boxes shiver and overlap, and solid vehicles can't. [`scripts/traffic.mjs`](scripts/traffic.mjs) sizes each road user from its box, smooths its path, turns it only as far as it rolls, and eases it clear of the others and of the divider. That moves road users 0.15 m at the median and under 1.4 m for 95% of the replay. 844 of the 947 tracks are replayed; the rest were duplicates, stayed off the road or could not be cleared. The long exposure draws all 947.
 - **Scenes run project logic.** The wallet race, the position sizing and the dictation cleaner follow the code in their repositories.
 - **Content is data.** Projects, roles, skills and credentials live in [`src/lib/content.ts`](src/lib/content.ts). The page, menu and metadata read from it.
 - **Static, with fresh GitHub data.** The page is prerendered. The contribution calendar is fetched on the server and refreshed hourly, and is left out when the data is unavailable.
@@ -45,7 +45,7 @@ src/
   app/          page, layout, global styles, sitemap, robots, icons and social image
   components/   the opening, one component per scene, the menu and the contact form
   lib/          content, GitHub data, the junction scene and project logic
-scripts/        turns tracker output into the opening's data file, and the typeface into road lettering
+scripts/        turns tracker output into the opening's data file, and the typeface into road lettering and a font
 public/         résumé, capture data and images
 ```
 

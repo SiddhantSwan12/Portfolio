@@ -22,7 +22,7 @@ export function Milestones() {
               <div className="mile-copy">
                 <h3 className="subtitle">{e.role}</h3>
                 <p className="mt-1.5 text-lg font-bold leading-snug">{e.org}</p>
-                <p className="font-semibold text-amber">
+                <p className="font-medium text-amber">
                   {e.period}, {e.location}
                 </p>
                 <ul className="mt-3.5 flex flex-col gap-2.5 leading-snug">

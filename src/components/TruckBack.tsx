@@ -37,8 +37,8 @@ export function TruckBack() {
         <div className="bleed truck-panel">
           <Lamp key={`l${honks}`} lit={honks > 0} />
           <div className="flex flex-col items-start gap-6">
-            <h2 id="contact-title" className="text-[clamp(2rem,3.7vw,4rem)] font-black leading-[0.94] tracking-[-0.05em]">
-              I&apos;m looking for a full-time role in software, AI/ML or full-stack.
+            <h2 id="contact-title" className="shout truck-ask">
+              I’m looking for a full-time role in software, AI/ML or full-stack.
             </h2>
             <a href={`mailto:${profile.email}`} className="number-plate">
               {profile.email}
@@ -61,16 +61,6 @@ export function TruckBack() {
         </div>
       </div>
       <div className="truck-tape" aria-hidden />
-      <footer className="bleed flex flex-wrap items-center justify-between gap-x-10 gap-y-2 bg-night py-6 font-semibold leading-snug">
-        <p>
-          The opening replays 844 of the 947 tracks from Traffic Intelligence, smoothed and eased apart so nobody drives through anybody.
-          The long exposure has all 947. It is 160 KB of data, drawn in WebGL without a 3D library. The road markings and paint colours are
-          mine.
-        </p>
-        <a href="https://github.com/SiddhantSwan12/Portfolio" target="_blank" rel="noopener noreferrer" className="link relative font-extrabold after:absolute after:-inset-2">
-          See how it&apos;s built
-        </a>
-      </footer>
     </section>
   );
 }

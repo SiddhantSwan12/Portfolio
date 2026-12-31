@@ -82,7 +82,7 @@ export default function Home() {
             Hold a shortcut, speak, let go, and the text lands in whatever app you were using. Speech recognition runs on your own PC, so your
             voice never has to leave it.
           </p>
-          <p>It&apos;s my Rust port of BetterWispr, an open-source Mac app. Next is its cleanup step, running here in your browser.</p>
+          <p>It’s my Rust port of BetterWispr, an open-source Mac app. Next is its cleanup step, running here in your browser.</p>
         </Poster>
         <SilenceZone />
 
@@ -96,11 +96,11 @@ export default function Home() {
             <div id="education" className="grid gap-x-16 gap-y-12 lg:grid-cols-2">
               <div>
                 <h2 className="shout">Education</h2>
-                <p className="mt-8 text-[clamp(1.25rem,1.75vw,1.7rem)] font-bold leading-[1.22] tracking-[-0.02em]">
+                <p className="mt-8 lead">
                   {education.degree}
-                  <span className="block font-semibold">{education.school}</span>
+                  <span className="block font-medium">{education.school}</span>
                 </p>
-                <p className="mt-3 text-lg font-semibold">
+                <p className="mt-3 text-lg font-medium">
                   {education.period}. GPA {education.gpa}.
                 </p>
               </div>
@@ -111,15 +111,15 @@ export default function Home() {
                     <li key={c.title} className="flex justify-between gap-6 border-b-3 border-tar pb-2.5 pt-3.5 leading-snug">
                       <span>
                         {c.href ? (
-                          <a href={c.href} target="_blank" rel="noopener noreferrer" className="link relative text-lg font-extrabold after:absolute after:-inset-2">
+                          <a href={c.href} target="_blank" rel="noopener noreferrer" className="link relative text-lg font-bold after:absolute after:-inset-2">
                             {c.title}
                           </a>
                         ) : (
-                          <span className="text-lg font-extrabold">{c.title}</span>
+                          <span className="text-lg font-bold">{c.title}</span>
                         )}
-                        <span className="block font-semibold">{c.issuer}</span>
+                        <span className="block font-medium">{c.issuer}</span>
                       </span>
-                      <span className="text-lg font-extrabold tabular-nums">{c.year}</span>
+                      <span className="text-lg font-bold tabular-nums">{c.year}</span>
                     </li>
                   ))}
                 </ul>

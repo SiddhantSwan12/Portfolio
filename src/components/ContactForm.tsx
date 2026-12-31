@@ -81,7 +81,7 @@ export function ContactForm() {
       }
       setFailure(`The mail service rejected the message${data?.message ? ` (${data.message})` : ""}.`);
     } catch {
-      setFailure("The mail service couldn't be reached.");
+      setFailure("The mail service couldn’t be reached.");
     }
     setStatus("idle");
   };
@@ -90,7 +90,7 @@ export function ContactForm() {
     return (
       <div role="status" className="flex flex-col items-start gap-4">
         <p className="subtitle">Message sent.</p>
-        <p className="text-lg">Thanks, {draft.name.trim()}. I&apos;ll reply to {draft.email.trim()}.</p>
+        <p className="text-lg">Thanks, {draft.name.trim()}. I’ll reply to {draft.email.trim()}.</p>
         <button
           type="button"
           onClick={() => {
@@ -121,11 +121,11 @@ export function ContactForm() {
     "aria-invalid": touched[field] && errors[field] ? true : undefined,
     "aria-describedby": touched[field] && errors[field] ? `${id}-${field}-error` : undefined,
     className:
-      "w-full rounded-lg border-3 border-tar bg-white px-3.5 pb-2 pt-2.5 font-semibold text-tar aria-invalid:border-stop disabled:opacity-60",
+      "w-full rounded-lg border-3 border-tar bg-white px-3.5 pb-2 pt-2.5 font-medium text-tar aria-invalid:border-stop disabled:opacity-60",
   });
   const error = (field: Field) =>
     touched[field] && errors[field] ? (
-      <p id={`${id}-${field}-error`} className="text-[0.9375rem] font-bold text-[#b3140d]">
+      <p id={`${id}-${field}-error`} className="note font-bold text-[#b3140d]">
         {errors[field]}
       </p>
     ) : null;
@@ -134,14 +134,14 @@ export function ContactForm() {
     <form onSubmit={submit} noValidate className="flex flex-col gap-4">
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="flex flex-col gap-2">
-          <label htmlFor={`${id}-name`} className="font-extrabold">
+          <label htmlFor={`${id}-name`} className="font-bold">
             Name
           </label>
           <input {...control("name")} autoComplete="name" maxLength={120} />
           {error("name")}
         </div>
         <div className="flex flex-col gap-2">
-          <label htmlFor={`${id}-email`} className="font-extrabold">
+          <label htmlFor={`${id}-email`} className="font-bold">
             Email
           </label>
           <input {...control("email")} type="email" autoComplete="email" maxLength={254} />
@@ -149,7 +149,7 @@ export function ContactForm() {
         </div>
       </div>
       <div className="flex flex-col gap-2">
-        <label htmlFor={`${id}-message`} className="font-extrabold">
+        <label htmlFor={`${id}-message`} className="font-bold">
           Message
         </label>
         <textarea {...control("message")} rows={4} maxLength={5000} />

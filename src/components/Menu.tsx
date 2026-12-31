@@ -87,18 +87,18 @@ export function Menu({ ref }: { ref: Ref<HTMLDialogElement> }) {
             className="h-16 min-w-0 flex-1 bg-transparent px-5 pt-1 text-xl font-bold outline-none placeholder:text-paint/60"
           />
           <form method="dialog">
-            <button className="min-h-11 px-5 pt-1 font-extrabold hover:text-amber">Close</button>
+            <button className="min-h-11 px-5 pt-1 font-bold hover:text-amber">Close</button>
           </form>
         </div>
         <div className="overflow-y-auto p-2">
-          {found.length === 0 ? <p className="px-3 py-8 font-semibold">Nothing on this page matches “{query}”.</p> : null}
+          {found.length === 0 ? <p className="px-3 py-8 font-medium">Nothing on this page matches “{query}”.</p> : null}
           {found.map((item, i) => {
             const external = item.href && !item.href.startsWith("#");
             const row = `flex min-h-11 w-full items-center justify-between gap-4 rounded-lg px-3 pt-1 text-left ${i === active ? "bg-amber text-tar" : ""}`;
             const inner = (
               <>
-                <span className="text-[1.35rem] font-extrabold leading-tight tracking-[-0.02em]">{item.label}</span>
-                <span className="text-[0.9375rem] font-semibold">{q || found[i - 1]?.group !== item.group ? item.group : ""}</span>
+                <span className="text-[1.35rem] font-bold leading-tight tracking-[-0.02em]">{item.label}</span>
+                <span className="note font-medium">{q || found[i - 1]?.group !== item.group ? item.group : ""}</span>
               </>
             );
             return item.href ? (

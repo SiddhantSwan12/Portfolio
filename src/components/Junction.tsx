@@ -156,7 +156,7 @@ export function Junction() {
         <div className="caption caption-street" onFocus={reveal("street")}>
           <h1 className="sr-only">{profile.name}</h1>
           <div className="bleed grid items-end gap-x-12 gap-y-5 pb-6 lg:grid-cols-[minmax(0,46rem)_1fr] lg:pb-9">
-            <p className="text-[clamp(1.35rem,2.35vw,2.35rem)] font-extrabold leading-[1.08] tracking-[-0.03em]">
+            <p className="subtitle">
               {profile.role}{" "}
               <span className="text-amber">
                 The traffic on my name is real: {capture.roadUsers} road users my own system tracked at a junction in Pune.
@@ -181,7 +181,7 @@ export function Junction() {
                 </a>
               </div>
               {state === "failed" ? null : (
-                <p className="text-[0.9375rem] tabular-nums text-paint/75">
+                <p className="note tabular-nums text-paint/75">
                   <button type="button" onClick={togglePause} className="link relative mr-3 text-paint after:absolute after:-inset-3 motion-reduce:hidden">
                     {paused ? "Play" : "Pause"}
                   </button>
@@ -197,7 +197,7 @@ export function Junction() {
             <span ref={seenRef} className="tally">
               0
             </span>
-            <span className="mt-3 block text-[clamp(1.35rem,2.35vw,2.35rem)] font-extrabold leading-[1.08] tracking-[-0.03em]">
+            <span className="mt-3 block subtitle">
               road users, one exposure
             </span>
           </div>
@@ -206,7 +206,7 @@ export function Junction() {
         <div className="caption caption-drone" onFocus={reveal("drone")}>
           <div className="bleed pb-6 lg:pb-9">
             <div className="mb-6 grid items-end gap-x-12 gap-y-5 lg:grid-cols-[minmax(0,46rem)_1fr]">
-              <p className="font-semibold leading-snug lg:text-xl lg:leading-snug">
+              <p className="font-medium leading-snug lg:text-xl lg:leading-snug">
                 The whole recording at once: {capture.length} of a busy junction, with {capture.motorcycles} motorcycles, {capture.cars} cars and{" "}
                 {capture.people} people on foot. Each keeps one identity through occlusion, crossings and long stops. Built for the FlytBase
                 Visual Hackathon.

@@ -112,7 +112,7 @@ export function TollGate() {
             </p>
           </div>
           <div className="toll-display">
-            <span className="block font-extrabold leading-none">Wallet balance</span>
+            <span className="block font-bold leading-none">Wallet balance</span>
             <Led text={(s.balance < 0 ? `−₹${-s.balance}` : `₹${s.balance}`).padStart(5, " ")} className="mt-3 h-auto w-full" />
             <span className="sr-only">{rupees(s.balance)}</span>
           </div>
@@ -140,7 +140,7 @@ export function TollGate() {
 
         <div className="bleed toll-controls">
           <label className="block">
-            <span className="flex justify-between gap-4 font-extrabold">
+            <span className="flex justify-between gap-4 font-bold">
               <span>Second request arrives</span>
               <span className="whitespace-nowrap tabular-nums">{frame.delay === 0 ? "at the same moment" : `${frame.delay} ms later`}</span>
             </span>
@@ -169,13 +169,13 @@ export function TollGate() {
               Send both again
             </button>
           </div>
-          <p className="toll-source text-[0.9375rem] font-semibold leading-snug">
+          <p className="toll-source note font-medium leading-snug">
             <code className="font-mono font-bold">SELECT … FOR UPDATE</code> is the gate. Timings are illustrative; the outcomes match{" "}
             <a
               href="https://github.com/SiddhantSwan12/AppSec/blob/main/docs/FINDINGS.md"
               target="_blank"
               rel="noopener noreferrer"
-              className="link font-extrabold"
+              className="link font-bold"
             >
               finding SW-07
             </a>{" "}
@@ -199,7 +199,7 @@ function Lorry({ at, lane, tone, ink, note }: { at: number; lane: 0 | 1; tone: s
           fill="var(--color-amber)"
         />
         <rect x="0" y="108" width="318" height="5" fill="var(--color-info)" />
-        <text x="159" y="91" textAnchor="middle" fontSize="76" fontWeight="900" letterSpacing="-4" fill="var(--ink)">
+        <text x="159" y="91" textAnchor="middle" fontSize="86" fontFamily="var(--font-road)" fill="var(--ink)">
           ₹700
         </text>
         <path d="M326 20h62c14 0 24 8 30 22l16 38v33H326z" fill="var(--color-info)" />

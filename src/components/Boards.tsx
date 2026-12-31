@@ -21,9 +21,9 @@ export function Boards() {
                 </svg>
               </div>
               <div className="grid items-end gap-x-14 gap-y-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)]">
-                <p className="max-w-[46rem] text-[clamp(1.15rem,1.75vw,1.7rem)] font-bold leading-[1.22] tracking-[-0.02em]">{p.description}</p>
+                <p className="max-w-[46rem] lead">{p.description}</p>
                 <div>
-                  <p className="font-semibold leading-snug">
+                  <p className="font-medium leading-snug">
                     {p.year}. {p.stack}.{p.note ? <span className="block">{p.note}</span> : null}
                   </p>
                   <p className="mt-4 flex flex-wrap gap-2.5">
